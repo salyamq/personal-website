@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.ui.nav.activities }}</h1>
+<p class="lead">{{ t.activities.lead }}</p>
+
+<section aria-labelledby="ach-title">
+  <h2 id="ach-title" class="section-label">{{ t.activities.achievements_title }}</h2>
+  <ol class="timeline">
+    {% for a in t.activities.achievements %}
+    <li>
+      <span class="timeline-date">{{ a.date }}</span>
+      <div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section aria-labelledby="extra-title">
+  <h2 id="extra-title" class="section-label">{{ t.activities.extra_title }}</h2>
+  <ul class="cards cards-2">
+    {% for e in t.activities.extra %}
+    <li class="card"><h3>{{ e.title }}</h3><p>{{ e.text }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="hobby-title">
+  <h2 id="hobby-title" class="section-label">{{ t.activities.hobbies_title }}</h2>
+  <ul class="cards cards-2">
+    {% for h in t.activities.hobbies %}
+    <li class="card"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

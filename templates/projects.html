@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.ui.nav.projects }}</h1>
+<p class="lead">{{ t.projects.lead }}</p>
+
+<ol class="projects">
+  {% for item in t.projects["items"] %}
+  <li>
+    <article class="project" id="project-{{ loop.index }}" aria-labelledby="project-{{ loop.index }}-title">
+      <h2 id="project-{{ loop.index }}-title">{{ item.title }}</h2>
+      <p>{{ item.text }}</p>
+      <p class="meta"><span class="meta-label">{{ t.projects.tools }}:</span> {{ item.tools }}</p>
+      {% if item.links %}
+      <ul class="project-links" aria-label="{{ t.projects.links }}">
+        {% for link in item.links %}
+        <li><a href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> ({{ t.ui.external }})</span></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="meta">{{ t.projects.no_link }}</p>
+      {% endif %}
+    </article>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

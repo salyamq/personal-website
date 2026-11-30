@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.ui.nav.plans }}</h1>
+<p class="lead">{{ t.plans.lead }}</p>
+<ol class="timeline">
+  {% for p in t.plans["items"] %}
+  <li>
+    <span class="timeline-date">{{ p.step }}</span>
+    <div>
+      <h2 class="timeline-title">{{ p.title }}</h2>
+      <p>{{ p.text }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

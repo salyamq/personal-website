@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ all.en.meta.notfound.title }}</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="center-page">
+  <main class="chooser">
+    <p class="error-code" aria-hidden="true">404</p>
+    {% for code, _ in langs %}
+    <section lang="{{ code }}" class="notfound-block">
+      <h{{ 1 if loop.first else 2 }}>{{ all[code].notfound.title }}</h{{ 1 if loop.first else 2 }}>
+      <p>{{ all[code].notfound.text }} <a href="/{{ code }}/index.html" hreflang="{{ code }}">{{ all[code].notfound.back }}</a></p>
+    </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

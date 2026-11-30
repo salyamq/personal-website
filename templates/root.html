@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-root>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ all.en.name }} · {{ all.ru.name }}</title>
+  <meta name="description" content="{{ all.en.meta.index.description }}">
+  <meta name="color-scheme" content="dark">
+  {% for code, _ in langs %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ code }}/index.html">
+  {% endfor %}
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/lang.js"></script>
+</head>
+<body class="center-page">
+  <main class="chooser">
+    <h1>{{ all.en.name }}</h1>
+    <ul class="chooser-list">
+      {% for code, native in langs %}
+      <li><a class="button" href="{{ code }}/index.html" hreflang="{{ code }}" lang="{{ code }}" data-lang="{{ code }}">{{ native }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="muted">{% for code, _ in langs %}<span lang="{{ code }}">{{ all[code].ui.root_prompt }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </main>
+</body>
+</html>

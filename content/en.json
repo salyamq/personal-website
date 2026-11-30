@@ -1,0 +1,136 @@
+{
+  "lang_name": "English",
+  "name": "Salim Tokhtobayev",
+  "meta": {
+    "index": {"title": "Salim Tokhtobayev — Information Systems student at KBTU", "description": "Personal website of Salim Tokhtobayev: Information Systems student at KBTU working on natural language processing for Kazakh."},
+    "education": {"title": "Education — Salim Tokhtobayev", "description": "Education of Salim Tokhtobayev: KBTU, School of Information Technology and Engineering, Information Systems; school in Almaty; completed subjects."},
+    "projects": {"title": "Projects — Salim Tokhtobayev", "description": "Projects by Salim Tokhtobayev: a Kazakh BERT model, a Kazakh tokenizer, Kazakh datasets, a learning management system and more."},
+    "activities": {"title": "Achievements and activities — Salim Tokhtobayev", "description": "Hackathons, competitions, olympiads, extracurricular activities and hobbies of Salim Tokhtobayev."},
+    "plans": {"title": "Plans — Salim Tokhtobayev", "description": "Future study and career plans of Salim Tokhtobayev: graduate study, research and a startup."},
+    "contact": {"title": "Contact — Salim Tokhtobayev", "description": "How to contact Salim Tokhtobayev, and the privacy statement of this website."},
+    "notfound": {"title": "Page not found — Salim Tokhtobayev", "description": "The requested page does not exist."}
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "menu_close": "Close menu",
+    "nav_label": "Main navigation",
+    "lang_label": "Language",
+    "nav": {"index": "Home", "education": "Education", "projects": "Projects", "activities": "Activities", "plans": "Plans", "contact": "Contact"},
+    "footer_privacy": "Privacy",
+    "footer_note": "Built as a KBTU Software Engineering project.",
+    "external": "opens on an external site",
+    "root_prompt": "Choose a language"
+  },
+  "home": {
+    "role": "Information Systems student · KBTU, Almaty",
+    "intro": "I am a third-year Information Systems student at Kazakh-British Technical University. I build language technology for Kazakh: text corpora, a tokenizer and a small BERT model. I take part in hackathons and machine learning competitions.",
+    "cta_projects": "See projects",
+    "cta_contact": "Get in touch",
+    "now_title": "Now",
+    "now": [
+      {"label": "Studying", "text": "Third year of the Information Systems programme at KBTU."},
+      {"label": "Building", "text": "Open models and datasets for the Kazakh language."},
+      {"label": "Preparing", "text": "For ICAIC 2026 in Singapore with the KBTU team."}
+    ],
+    "selected_title": "Selected work",
+    "all_projects": "All projects"
+  },
+  "education": {
+    "lead": "Where I study and what I have studied.",
+    "university_title": "University",
+    "university": "Kazakh-British Technical University (KBTU)",
+    "school_unit": "School of Information Technology and Engineering (SITE)",
+    "programme": "Bachelor's programme: Information Systems",
+    "year": "Third-year student",
+    "highschool_title": "Before university",
+    "highschool": "Secondary school in Almaty. Took part in school olympiads in informatics and robotics.",
+    "subjects_title": "Selected completed subjects",
+    "subjects_lead": "Courses I completed at KBTU and found most useful.",
+    "subjects": [
+      {"name": "Programming Principles I", "text": "Basics of programming: variables, control flow, functions, data structures."},
+      {"name": "Programming Principles II", "text": "Continuation: larger programs, object-oriented programming and working with files and libraries."},
+      {"name": "Databases", "text": "Relational modelling, SQL queries, normalisation and transactions."},
+      {"name": "Introduction to Calculus II", "text": "Integrals, series and functions of several variables."},
+      {"name": "Introduction to Statistics II", "text": "Estimation, hypothesis testing and regression."},
+      {"name": "Information and Communication Technologies", "text": "Computer systems, networks, the internet and data security basics."},
+      {"name": "Principles of Microeconomics", "text": "Supply and demand, consumer and firm behaviour, market structures."},
+      {"name": "Introduction to Macroeconomics", "text": "Output, inflation, unemployment, money and economic policy."},
+      {"name": "Philosophy", "text": "Main questions and traditions of philosophy and critical thinking."},
+      {"name": "Socio-political knowledge module", "text": "Political science, sociology, cultural studies and psychology."}
+    ]
+  },
+  "projects": {
+    "lead": "Things I have built. Links lead to public repositories and model pages.",
+    "tools": "Tools",
+    "links": "Links",
+    "no_link": "Repository is private",
+    "items": [
+      {"title": "smqBERT — a Kazakh BERT model", "text": "An encoder-only masked language model for Kazakh with 100.7 million parameters, pretrained on my cleaned Kazakh corpus with an 8,192-token sequence length and a hybrid local/global attention pattern. A small web demo predicts masked words.", "tools": "PyTorch, Transformers, Gradio", "links": [{"label": "Model", "url": "https://huggingface.co/salyamq/smqBERT-kk-small"}, {"label": "Demo", "url": "https://huggingface.co/spaces/salyamq/smqbertDemo"}]},
+      {"title": "SMQ Kazakh tokenizer", "text": "A SentencePiece BPE tokenizer for Kazakh with a 32,000-token vocabulary. On held-out Kazakh text it averages 5.37 characters per token.", "tools": "SentencePiece, Python", "links": [{"label": "GitHub", "url": "https://github.com/salyamq/smq_kk_tokenizer"}, {"label": "Hugging Face", "url": "https://huggingface.co/salyamq/smq-tokenizer-kz"}]},
+      {"title": "Kazakh text datasets", "text": "A cleaning pipeline for web-crawled Kazakh text and the datasets it produced: KazSpam v1 (10,000 documents in four spam categories), a cleaned Kazakh corpus, a Kazakh subset of CulturaY and a news collection.", "tools": "Python, Hugging Face Datasets", "links": [{"label": "GitHub", "url": "https://github.com/salyamq/kaz-datasets"}, {"label": "KazSpam v1", "url": "https://huggingface.co/datasets/salyamq/kazspam-v1"}, {"label": "CulturaY-kk", "url": "https://huggingface.co/datasets/salyamq/culturay-kk-v1"}]},
+      {"title": "Chapter → course (KMG Digital hackathon)", "text": "Team project that turns a chapter of a technical book into a checked beginner course with tasks, cards and short videos. Took third place.", "tools": "Python, LLM pipelines", "links": []},
+      {"title": "Clewen", "text": "Combines Qwen text and image generation with Cloudflare Clef structured decisions on one shared model backbone, switching between the two modes explicitly.", "tools": "PyTorch, Transformers", "links": [{"label": "GitHub", "url": "https://github.com/salyamq/clewen"}, {"label": "Hugging Face", "url": "https://huggingface.co/salyamq/clewen"}]},
+      {"title": "MiniLMS", "text": "A learning management web app with lessons, quizzes, assignments, attendance with timed self check-in and journals. Interface in English, Kazakh and Russian.", "tools": "Django, PostgreSQL", "links": [{"label": "GitHub", "url": "https://github.com/salyamq/bis-minilms"}]},
+      {"title": "Character-level language model", "text": "A small causal language model that predicts the next character and generates text, written from scratch.", "tools": "PyTorch", "links": [{"label": "GitHub", "url": "https://github.com/salyamq/char_causal_language_modeling"}]}
+    ]
+  },
+  "activities": {
+    "lead": "Competitions, team work and what I do outside of class.",
+    "achievements_title": "Achievements and competitions",
+    "achievements": [
+      {"date": "2026", "title": "KMG Digital hackathon — 3rd place", "text": "Our team built a pipeline that turns a book chapter into a verified beginner course."},
+      {"date": "Dec 2026", "title": "ICAIC 2026, Singapore", "text": "Selected for the KBTU team in artificial intelligence. The competition is upcoming; no result yet."},
+      {"date": "2026", "title": "NeurIPS 2026 Steerability Challenge", "text": "Took part with team sLab in the white-box track. Results have not been announced yet."},
+      {"date": "School", "title": "Olympiads in informatics and robotics", "text": "Took part in school olympiads in informatics and robotics."}
+    ],
+    "extra_title": "Extracurricular",
+    "extra": [
+      {"title": "KBTU artificial intelligence team", "text": "Training with the university team for AI competitions."},
+      {"title": "Machine learning contests on Kaggle", "text": "Help prepare olympiad-style machine learning contests for students and solve them myself."}
+    ],
+    "hobbies_title": "Hobbies",
+    "hobbies": [
+      {"title": "Gym", "text": "Regular strength training."},
+      {"title": "Chess", "text": "Playing for fun and for practice in thinking ahead."}
+    ]
+  },
+  "plans": {
+    "lead": "Where I want to go next. These are goals, not admissions.",
+    "items": [
+      {"step": "Next", "title": "Master's degree at KAIST", "text": "Continue in machine learning and natural language processing at KAIST in Korea."},
+      {"step": "Then", "title": "PhD", "text": "A doctorate at KAIST or at a university such as MIT, Harvard, Seoul National University or the National University of Singapore."},
+      {"step": "Long term", "title": "Professor, research scientist and founder", "text": "Teach and do research at the same time, and build my own startup."}
+    ]
+  },
+  "contact": {
+    "lead": "The best way to reach me is by e-mail.",
+    "email_label": "E-mail",
+    "profiles_label": "Profiles",
+    "form_title": "Write a message",
+    "form_note": "The form opens your mail app with the message ready to send. This website does not store or send anything itself.",
+    "name": "Your name",
+    "email": "Your e-mail",
+    "message": "Message",
+    "submit": "Open in mail app",
+    "subject": "Message from your website",
+    "err_required": "Please fill in this field.",
+    "err_name": "Please enter 2 to 80 characters.",
+    "err_email": "Please enter a valid e-mail address, for example name@mail.com.",
+    "err_message": "Please write 10 to 1500 characters.",
+    "sent": "Your mail app should open now. If it does not, write to the address above.",
+    "privacy_title": "Privacy statement",
+    "privacy": [
+      "This website does not use cookies, analytics, advertising or third-party scripts and fonts.",
+      "The only thing saved is your language choice, stored in your own browser (localStorage). You can clear it in the browser settings.",
+      "The contact form does not send data to this website: it only opens your own mail app.",
+      "The hosting provider (InfinityFree) may keep standard server logs such as IP addresses.",
+      "I publish only information I chose to share; no phone number, address, grades or documents."
+    ]
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page does not exist or was moved.",
+    "back": "Go to the home page"
+  }
+}

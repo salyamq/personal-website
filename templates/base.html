@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.meta[page].title }}</title>
+  <meta name="description" content="{{ t.meta[page].description }}">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0f11">
+  {% block alternates %}
+  {% for code, _ in langs %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ root }}{{ code }}/{{ page_file(page) }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ root }}">
+  {% endblock %}
+  <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}assets/styles.css">
+  <script src="{{ root }}assets/lang.js"></script>
+  <script src="{{ root }}assets/nav.js" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t.ui.skip }}</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ root }}{{ lang }}/index.html">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span class="brand-name">{{ t.name }}</span>
+      </a>
+      {% block header_nav %}
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"
+              data-label-open="{{ t.ui.menu }}" data-label-close="{{ t.ui.menu_close }}">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="menu-button-text">{{ t.ui.menu }}</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="{{ t.ui.nav_label }}">
+        <ul>
+          {% for p in pages %}
+          <li><a href="{{ page_file(p) }}"{% if p == page %} aria-current="page"{% endif %}>{{ t.ui.nav[p] }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% endblock %}
+      <nav class="lang-switch" aria-label="{{ t.ui.lang_label }}">
+        <ul>
+          {% for code, native in langs %}
+          <li><a href="{{ root }}{{ code }}/{{ page_file(page) }}" hreflang="{{ code }}" lang="{{ code }}" data-lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}><span aria-hidden="true">{{ code|upper }}</span><span class="visually-hidden">{{ native }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="content" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 {{ t.name }}. {{ t.ui.footer_note }}</p>
+      <ul class="footer-links">
+        <li><a href="{{ root }}{{ lang }}/contact.html#privacy">{{ t.ui.footer_privacy }}</a></li>
+        {% for p in profiles %}
+        <li><a href="{{ p.url }}" rel="noopener">{{ p.label }}<span class="visually-hidden"> ({{ t.ui.external }})</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <h1>{{ t.name }}</h1>
+  <p class="role">{{ t.home.role }}</p>
+  <p class="intro">{{ t.home.intro }}</p>
+  <p class="actions">
+    <a class="button button-primary" href="projects.html">{{ t.home.cta_projects }}</a>
+    <a class="button" href="contact.html">{{ t.home.cta_contact }}</a>
+  </p>
+</section>
+
+<section aria-labelledby="now-title">
+  <h2 id="now-title" class="section-label">{{ t.home.now_title }}</h2>
+  <ul class="cards">
+    {% for item in t.home.now %}
+    <li class="card">
+      <span class="card-label">{{ item.label }}</span>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="selected-title">
+  <h2 id="selected-title" class="section-label">{{ t.home.selected_title }}</h2>
+  <ul class="link-list">
+    {% for item in t.projects["items"][:3] %}
+    <li>
+      <a href="projects.html#project-{{ loop.index }}">
+        <span class="link-list-title">{{ item.title }}</span>
+        <span class="link-list-meta">{{ item.tools }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a class="more-link" href="projects.html">{{ t.home.all_projects }} <span aria-hidden="true">→</span></a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.ui.nav.education }}</h1>
+<p class="lead">{{ t.education.lead }}</p>
+
+<section aria-labelledby="uni-title">
+  <h2 id="uni-title" class="section-label">{{ t.education.university_title }}</h2>
+  <article class="entry">
+    <h3>{{ t.education.university }}</h3>
+    <ul class="plain">
+      <li>{{ t.education.school_unit }}</li>
+      <li>{{ t.education.programme }}</li>
+      <li>{{ t.education.year }}</li>
+    </ul>
+  </article>
+</section>
+
+<section aria-labelledby="school-title">
+  <h2 id="school-title" class="section-label">{{ t.education.highschool_title }}</h2>
+  <p>{{ t.education.highschool }}</p>
+</section>
+
+<section aria-labelledby="subjects-title">
+  <h2 id="subjects-title" class="section-label">{{ t.education.subjects_title }}</h2>
+  <p class="muted">{{ t.education.subjects_lead }}</p>
+  <dl class="subjects">
+    {% for s in t.education.subjects %}
+    <div class="subject">
+      <dt>{{ s.name }}</dt>
+      <dd>{{ s.text }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}
