@@ -111,7 +111,8 @@ class Runner:
     # ------------------------------------------------------------------ checks
 
     def t01_navigation(self):
-        ctx = self.context(); pg = ctx.new_page(); problems = []
+        # Desktop viewport: the navigation bar is visible, so every page is one click away (NFR-02).
+        ctx = self.context(viewport={"width": 1366, "height": 768}); pg = ctx.new_page(); problems = []
         for lang in LANGS:
             for page in PAGES:
                 self.goto(pg, url(self.base, lang, page))
@@ -126,7 +127,7 @@ class Runner:
                 if labels != [CONTENT[lang]["ui"]["nav"][p] for p in PAGES]:
                     problems.append(f"{lang}/{page}: nav labels {labels}")
         ctx.close()
-        self.record("T01", "Navigation on every page links all 6 pages, marks current", ["AC-02", "NFR-02"], not problems, problems)
+        self.record("T01", "Desktop navigation on every page links all 6 pages (1 click), marks current", ["AC-02", "NFR-02"], not problems, problems)
 
     def t02_language_switch(self):
         ctx = self.context(); pg = ctx.new_page(); problems = []
@@ -263,7 +264,7 @@ class Runner:
         pg.click(".menu-button"); pg.click('#site-nav a[href="plans.html"]'); pg.wait_for_load_state("load")
         if not pg.url.endswith("/ru/plans.html"): problems.append(f"menu link went to {pg.url}")
         ctx.close()
-        self.record("T07", "Mobile menu opens, closes with Escape, navigates", ["AC-07", "FR-12"], not problems, problems)
+        self.record("T07", "Mobile menu opens, closes with Escape, navigates (2 actions on phones)", ["AC-07", "FR-12", "NFR-02"], not problems, problems)
 
     def t08_first_screen(self):
         ctx = self.context(viewport={"width": 1366, "height": 768}); pg = ctx.new_page(); problems = []
