@@ -222,7 +222,7 @@ class Runner:
 
     def t06_responsive(self):
         problems = []
-        for width, height in [(360, 740), (768, 1024), (1366, 768)]:
+        for width, height in [(320, 568), (360, 740), (768, 1024), (1366, 768)]:
             ctx = self.context(viewport={"width": width, "height": height}, is_mobile=width < 500, has_touch=width < 500)
             pg = ctx.new_page()
             for lang in LANGS:
@@ -232,14 +232,17 @@ class Runner:
                     if over > 0:
                         problems.append(f"{width}px {lang}/{page}: horizontal overflow {over}px")
                     if width < 500:
+                        # Links inside running text are exempt (WCAG 2.5.5 inline exception, NFR-01);
+                        # a link that is the only content of its paragraph is a standalone target.
                         small = pg.evaluate("""() => [...document.querySelectorAll('a, button, input, textarea')]
-                          .filter(e => e.offsetParent !== null && !e.closest('p, dd, li.subject'))
+                          .filter(e => e.offsetParent !== null)
+                          .filter(e => { const p = e.parentElement.closest('p'); return !p || p.textContent.trim() === e.textContent.trim(); })
                           .map(e => [e.textContent.trim().slice(0,20) || e.className, Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)])
-                          .filter(([n, w, h]) => w < 44 || h < 40)""")
+                          .filter(([n, w, h]) => w < 44 || h < 44)""")
                         for name, w, h in small:
                             problems.append(f"{width}px {lang}/{page}: small tap target {name!r} {w}x{h}")
             ctx.close()
-        self.record("T06", "No horizontal scroll at 360/768/1366 px; tap targets >= 44 px on phones", ["AC-06", "NFR-01"], not problems, problems)
+        self.record("T06", "No horizontal scroll at 320/360/768/1366 px; standalone tap targets >= 44x44 px on phones", ["AC-06", "NFR-01"], not problems, problems)
 
     def t07_mobile_menu(self):
         ctx = self.context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)

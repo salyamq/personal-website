@@ -75,7 +75,7 @@ documentation required by TSIS #01.
 
 | ID | Category | Requirement (measurable) |
 |----|----------|--------------------------|
-| NFR-01 | Responsiveness | Every page is usable from 320 px to 1920 px wide: no horizontal scrolling at 360 px, tap targets at least 44×44 px on mobile. |
+| NFR-01 | Responsiveness | Every page is usable from 320 px to 1920 px wide: no horizontal scrolling at 320 and 360 px; standalone tap targets (buttons, navigation, language links, links that are the only content of a line) at least 44×44 px on phones. Links inside running text are exempt, as in the WCAG 2.5.5 inline exception (changed after review R-04, 2026-11-30). |
 | NFR-02 | Usability | Every main page is reachable in at most 1 click from any other page (navigation bar); language change takes 1 click. |
 | NFR-03 | Accessibility | WCAG 2.1 AA basics: text contrast ≥ 4.5:1, full keyboard operation with visible focus, a "skip to content" link, alt text for every meaningful image, form fields with labels, animations disabled when `prefers-reduced-motion` is set; axe-core reports 0 serious/critical violations. |
 | NFR-04 | Privacy | No phone, address, grades, documents, photos or private identifiers are published; no cookies, analytics, trackers or third-party requests (fonts, CDNs); the language preference is the only stored data (localStorage, on the visitor's device). |
