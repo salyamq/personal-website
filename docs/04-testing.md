@@ -64,7 +64,7 @@ Command: `uv run --with-requirements requirements-dev.txt python tests/run_check
 | M02 | Keyboard order on a 360 px screen: skip link → brand → … | **FAIL** (D-03) |
 | M03 | Visual review of the open mobile menu | **FAIL** (D-04) |
 | M04 | Owner read all KK / RU / EN texts (2026-11-30) | PASS, no changes requested |
-| M05 | Manual user test with another person on a phone | Pending (iteration 2) |
+| M05 | Manual user test with another person (a friend of the owner, not named for privacy) on the deployed site, 2026-11-30 | PASS: the tester reported that everything works well and nothing lags; no defects reported, so no corrections were needed. Reported to the developer by the owner |
 
 ## 4.3 Requirements traceability (AC → test → result)
 
