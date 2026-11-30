@@ -75,6 +75,8 @@ main:focus { outline: none; }
   border-bottom: 1px solid var(--line);
 }
 
+.site-header.menu-open { position: relative; }
+
 .header-inner {
   max-width: var(--wide); margin: 0 auto; padding: 0.6rem 1rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;

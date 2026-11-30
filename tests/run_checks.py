@@ -563,6 +563,24 @@ class Runner:
             ctx.close()
         self.record("T24", "Keyboard focus order in the header follows the visual order (360/768/1366 px)", ["AC-15", "NFR-03"], not problems, problems)
 
+    def t25_focus_visible_with_menu(self):
+        problems = []
+        for width, height in [(320, 568), (320, 256), (360, 740)]:
+            ctx = self.context(viewport={"width": width, "height": height}); pg = ctx.new_page()
+            for lang in LANGS:
+                self.goto(pg, url(self.base, lang, "projects"))
+                pg.click(".menu-button")
+                for _ in range(len(PAGES) + 3):  # all menu links and a few elements after the menu
+                    pg.keyboard.press("Tab")
+                    state = pg.evaluate("""() => { const e = document.activeElement; const r = e.getBoundingClientRect();
+                        const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = r.top + Math.min(r.height / 2, 10);
+                        const hit = (y >= 0 && y < innerHeight) ? document.elementFromPoint(x, y) : null;
+                        return [(e.textContent || '').trim().slice(0, 20), Math.round(r.top), !!hit && (hit === e || e.contains(hit))] }""")
+                    if not state[2]:
+                        problems.append(f"{width}x{height} {lang}: focused {state[0]!r} at y={state[1]} is hidden")
+            ctx.close()
+        self.record("T25", "Focused element stays visible while the mobile menu is open (320x568, 320x256, 360x740)", ["AC-15", "NFR-03"], not problems, problems)
+
     def run(self, only=None):
         for name in sorted(n for n in dir(self) if re.match(r"t\d\d_", n)):
             if only and name[:3].upper() not in only:
