@@ -6,6 +6,10 @@
   var form = document.querySelector(".contact-form");
   if (!form) return;
 
+  // Without JavaScript the browser's built-in validation protects the form (R-03); once this
+  // script runs it takes over with messages in the page language.
+  form.noValidate = true;
+
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var status = form.querySelector(".form-status");
   var fields = {
@@ -19,7 +23,8 @@
   function problem(name, value) {
     if (value === "") return message("required");
     if (name === "name" && (value.length < 2 || value.length > 80)) return message("name");
-    if (name === "email" && !EMAIL_PATTERN.test(value)) return message("email");
+    // The browser's own e-mail check catches cases the pattern allows, e.g. a comma (R-02).
+    if (name === "email" && (!EMAIL_PATTERN.test(value) || fields.email.validity.typeMismatch)) return message("email");
     if (name === "message" && (value.length < 10 || value.length > 1500)) return message("message");
     return "";
   }
