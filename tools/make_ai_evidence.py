@@ -24,10 +24,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Exchanges: (id, phase, start timestamp of the first owner prompt, owner's evaluation)
 EXCHANGES = [
-    ("E0", "Planning: understanding the brief and splitting the work", "2026-11-30T11:43:50",
-     "Useful: the assistant read all 54 slides and separated what it may do from what I must do myself "
-     "(real facts, accounts, translation review, a human tester, decisions, the demo). I checked the list "
-     "against the slides. It also suggested asking the teacher in advance whether Lor counts as a vibe-coding platform."),
     ("E1", "Planning: requirements, privacy review and design before code", "2026-11-30T11:55:33",
      "I gave my real facts and a transcript screenshot only to choose subjects. The assistant correctly left "
      "all grades out, generalised my school to the city, and did not link the private hackathon repository. "
@@ -161,7 +157,7 @@ section {{ break-before: page; }} section:first-of-type {{ break-before: auto; }
 Repository: https://github.com/salyamq/personal-website</p>
 <p><b>Vibe-coding platform / tools:</b> Lor (Mirendil) AI agent, model {html.escape(model_of(rows))}; independent reviewer:
 separate Lor session, model {html.escape(model_of(review))}. All exchanges on 2026-11-30 (times in UTC; Almaty = UTC+5).</p>
-<p>Each exchange shows the owner's exact prompt(s), every text reply of the assistant in full, and the owner's evaluation.
+<p>Seven exchanges (E1–E7) cover planning, implementation, deployment, testing, debugging, review and refactoring. The first conversation about reading the assignment brief (E0) is not reproduced; it is summarised in the AI-use record. Each exchange shows the owner's exact prompt(s), every text reply of the assistant in full, and the owner's evaluation.
 Tool output, system instructions and memory notes are omitted; attached images are listed but not reproduced
 (the transcript screenshots contain grades). The AI-use record table is at the end.</p>
 <ol>{''.join(toc)}</ol>

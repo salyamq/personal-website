@@ -98,7 +98,7 @@ figure.shot img {{ max-height: 95mm; object-fit: cover; object-position: top; }}
 <p>Context engineering: every implementation prompt pointed the agent to the requirement IDs, <code>AGENTS.md</code>
 (scope, repository map, commands, conventions, acceptance rule) and the relevant documents instead of a vague
 request. The agent worked in the repository, ran the build and the tests itself, and every phase ended with a commit.
-Full prompts and responses for exchanges E0–E7 are in <b>03_AI_Evidence.pdf</b>.</p>{ai}</section>
+Full prompts and responses for exchanges E1–E7 are in <b>03_AI_Evidence.pdf</b>; E0 (reading the brief) is summarised in the table below.</p>{ai}</section>
 </body></html>"""
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "report.html"

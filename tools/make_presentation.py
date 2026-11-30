@@ -155,7 +155,7 @@ def main():
                   "Privacy vs. content — transcript used only to pick subjects; no grades anywhere, checked by build and tests"], w=11.9, size=16)
 
     s = d.slide("AI workflow", "08 · VIBE CODING, DONE CAREFULLY")
-    d.bullets(s, ["8 documented exchanges — planning, requirements, implementation, deployment, testing, debugging, review, refactoring",
+    d.bullets(s, ["7 documented exchanges — requirements and design, implementation, deployment, testing, debugging, review, refactoring",
                   "Context engineering — every prompt named requirement IDs, AGENTS.md, docs and constraints",
                   "Independent review — a separate session with another model; all 12 findings reproduced before deciding",
                   "Decisions stayed mine — 9 accepted, 2 corrected, 1 rejected with measured evidence",
