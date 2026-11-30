@@ -157,6 +157,10 @@ class Runner:
         self.goto(pg, self.base + "/"); pg.wait_for_url(re.compile(r"/(kk|ru|en)/index\.html$"), timeout=10000)
         if not pg.url.endswith("/ru/index.html"):
             problems.append(f"saved choice ru ignored: root opened {pg.url}")
+        self.goto(pg, url(self.base, "kk", "contact"))  # deep link is not a choice (R-05)
+        self.goto(pg, self.base + "/"); pg.wait_for_url(re.compile(r"/(kk|ru|en)/index\.html$"), timeout=10000)
+        if not pg.url.endswith("/ru/index.html"):
+            problems.append(f"a deep link to /kk/ overwrote the saved choice ru: root opened {pg.url}")
         ctx.close()
         ctx = self.context(java_script_enabled=False); pg = ctx.new_page()
         self.goto(pg, self.base + "/")

@@ -36,12 +36,10 @@
     return;
   }
 
-  // Any page: remember the language when a language link is used.
+  // Any page: remember the language only when the visitor picks it in the selector.
+  // Opening a page by a direct link is not a choice and must not overwrite it (R-05).
   document.addEventListener("click", function (event) {
     var link = event.target.closest ? event.target.closest("a[data-lang]") : null;
     if (link) remember(link.getAttribute("data-lang"));
   });
-
-  // Visiting a language version directly also counts as a choice.
-  if (SUPPORTED.indexOf(root.lang) !== -1) remember(root.lang);
 })();
