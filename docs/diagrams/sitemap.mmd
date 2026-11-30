@@ -1,12 +1,16 @@
 flowchart TD
     root["/ (index.html)<br/>language detection"] -->|saved choice / browser language / default EN| kk & ru & en
     subgraph kk["/kk/ Қазақша"]
+        direction TB
         kkh[index] --- kke[education] --- kkp[projects] --- kka[activities] --- kkpl[plans] --- kkc[contact]
     end
     subgraph ru["/ru/ Русский"]
+        direction TB
         ruh[index] --- rue[education] --- rup[projects] --- rua[activities] --- rupl[plans] --- ruc[contact]
     end
     subgraph en["/en/ English"]
+        direction TB
         enh[index] --- ene[education] --- enp[projects] --- ena[activities] --- enpl[plans] --- enc[contact]
     end
     e404["/404.html<br/>three-language error page"]
+    any(["any unknown URL"]) -.-> e404

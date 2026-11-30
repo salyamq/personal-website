@@ -3,10 +3,10 @@ classDiagram
     class BuildScript {
         +languages: kk, ru, en
         +pages: index, education, projects, activities, plans, contact
-        +load_content(lang) dict
-        +check_keys(all_langs) errors
-        +render(page, lang) html
-        +write_dist()
+        +load_content() dict
+        +check(content) problems
+        +leaves(value) path, value
+        +render_site(content, dist) pages
     }
     class ContentFile {
         <<JSON, one per language>>
@@ -27,26 +27,25 @@ classDiagram
     }
     class LangSwitcher {
         <<lang.js>>
-        +detect() kk|ru|en
+        +saved() kk|ru|en|null
+        +fromBrowser() kk|ru|en
         +remember(lang)
-        +redirectFromRoot()
     }
     class NavMenu {
         <<nav.js>>
-        +toggle()
-        +closeOnEscape()
+        +setOpen(open)
     }
     class ContactForm {
         <<contact.js>>
-        +validate(field) message
-        +buildMailto(data) url
-        +submit(event)
+        +problem(name, value) message
+        +show(name) bool
+        +submit(event) mailto URL
     }
     class DistSite {
         <<output, uploaded to htdocs>>
         index.html, 404.html
-        kk/*.html ru/*.html en/*.html
-        assets/*
+        kk/, ru/, en/ with 6 pages each
+        assets/
     }
     BuildScript ..> ContentFile : reads
     BuildScript ..> Template : renders
