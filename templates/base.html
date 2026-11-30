@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#0e0f11">
   {% block alternates %}
   {% for code, _ in langs %}
-  <link rel="alternate" hreflang="{{ code }}" href="{{ root }}{{ code }}/{{ page_file(page) }}">
+  <link rel="alternate" hreflang="{{ code }}" href="{{ site_url }}/{{ code }}/{{ page_file(page) }}">
   {% endfor %}
-  <link rel="alternate" hreflang="x-default" href="{{ root }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site_url }}/">
   {% endblock %}
   <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ root }}assets/styles.css">

@@ -179,6 +179,10 @@ class Runner:
                 if info["desc"] != meta["description"]: problems.append(f"{lang}/{page}: description mismatch")
                 if info["h1"] != 1: problems.append(f"{lang}/{page}: {info['h1']} h1 elements")
                 titles.add(info["title"])
+                raw = pg.eval_on_selector_all('link[rel=alternate][hreflang]', "els => els.map(l => l.getAttribute('href'))")
+                for href in raw:
+                    if not href.startswith("https://"):
+                        problems.append(f"{lang}/{page}: hreflang href not absolute: {href}")
                 alts = dict(info["alts"])
                 for other in LANGS:
                     if not alts.get(other, "").endswith(f"/{other}/{page}.html"):

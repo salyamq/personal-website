@@ -1,0 +1,17 @@
+{
+  "base": "http://localhost:8000",
+  "browser": "chromium",
+  "date": "2026-11-30 12:57 UTC",
+  "results": [
+    {
+      "id": "T04",
+      "name": "lang, UTF-8, translated title/description, one h1, hreflang alternates",
+      "ac": [
+        "AC-05",
+        "NFR-08"
+      ],
+      "status": "PASS",
+      "details": []
+    }
+  ]
+}

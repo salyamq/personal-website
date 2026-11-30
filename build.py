@@ -26,6 +26,8 @@ LANGS = ["kk", "ru", "en"]          # order shown in the language selector
 DEFAULT_LANG = "en"
 PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
 EMAIL = "salim09291610@gmail.com"
+# Public address; hreflang alternates must be absolute URLs (D-02).
+SITE_URL = "https://24b070520.infinityfreeapp.com"
 PROFILES = [
     {"label": "GitHub", "url": "https://github.com/salyamq"},
     {"label": "Hugging Face", "url": "https://huggingface.co/salyamq"},
@@ -106,6 +108,7 @@ def render_site(content: dict[str, dict]) -> int:
         "pages": PAGES,
         "page_file": page_file,
         "email": EMAIL,
+        "site_url": SITE_URL,
         "profiles": PROFILES,
         "all": content,
     }
