@@ -52,7 +52,7 @@ Owner legend: [L] Lor drafts/does, [U] user must do personally, [L+U] Lor drafts
 - [x] [L] Upload via File Manager/FTP; HTTPS
 - [x] [L] Test public URL: languages, nav, assets, forms, mobile
 - [x] [L] Tag release; URL, final commit, launch date, screenshots, hosting limits
-- [ ] [L+U] Reflection 400-600 words (user's voice) — AI draft in docs/05-launch.md, owner to rewrite
+- [x] [L+U] Reflection 400-600 words — AI draft approved by the owner (2026-11-30)
 
 ## Required content
 - [x] Home + intro + language selector; Education (KBTU, major, school); subjects/portfolio

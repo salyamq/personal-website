@@ -29,8 +29,7 @@ mobile menu, the contact-form validation and the 404 page: `evidence/screenshots
 
 ## 5.3 Reflection
 
-> Draft prepared by the AI assistant from the project record, for the owner to rewrite in his own
-> words before submission.
+> Drafted with the AI assistant from the project record, then read and approved by me (2026-11-30).
 
 At the start I expected "vibe coding" to mean typing one prompt and getting a website. The first
 prompt did produce a working three-language site in one step, but it was written against a

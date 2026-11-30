@@ -100,6 +100,10 @@ figure.shot img {{ max-height: 95mm; object-fit: cover; object-position: top; }}
 request. The agent worked in the repository, ran the build and the tests itself, and every phase ended with a commit.
 Full prompts and responses for exchanges E1–E7 are in <b>03_AI_Evidence.pdf</b>; E0 (reading the brief) is summarised in the table below.</p>{ai}</section>
 </body></html>"""
+    if out.suffix == ".html":  # editable source for Word / Google Docs conversion
+        out.write_text(page, encoding="utf-8")
+        print("wrote", out)
+        return
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "report.html"
         src.write_text(page, encoding="utf-8")

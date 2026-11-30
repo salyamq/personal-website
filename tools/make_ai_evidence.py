@@ -164,6 +164,10 @@ Tool output, system instructions and memory notes are omitted; attached images a
 {''.join(parts)}
 <section class="log"><h2>AI-use record (evidence/ai-log.md)</h2>{markdown.markdown(log, extensions=["tables"])}</section>
 </body></html>"""
+    if out.suffix == ".html":  # editable source for Word / Google Docs conversion
+        out.write_text(page, encoding="utf-8")
+        print("wrote", out)
+        return
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "evidence.html"
         src.write_text(page, encoding="utf-8")
