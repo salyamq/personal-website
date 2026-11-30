@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant LS as localStorage
+    participant H as InfinityFree (HTTPS, static files)
+    participant M as Visitor's mail app
+
+    V->>B: open https://<subdomain>/
+    B->>H: GET /index.html
+    H-->>B: root page + lang.js
+    B->>LS: read "lang"
+    alt saved choice exists
+        LS-->>B: "ru"
+    else no saved choice
+        B->>B: match navigator.languages to kk / ru / en (default en)
+    end
+    B->>H: GET /ru/index.html
+    H-->>B: Russian Home page (lang="ru")
+
+    V->>B: click "Қазақша" on /ru/projects.html
+    B->>LS: save "lang" = "kk"
+    B->>H: GET /kk/projects.html
+    H-->>B: same page in Kazakh
+
+    V->>B: submit contact form
+    B->>B: validate name, e-mail, message (messages in page language)
+    alt invalid input
+        B-->>V: show error next to field, focus first invalid field
+    else valid input
+        B->>M: open mailto: owner address with encoded subject and body
+        B-->>V: show "your mail app should open" note
+    end

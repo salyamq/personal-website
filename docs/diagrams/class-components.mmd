@@ -1,0 +1,58 @@
+classDiagram
+    direction LR
+    class BuildScript {
+        +languages: kk, ru, en
+        +pages: index, education, projects, activities, plans, contact
+        +load_content(lang) dict
+        +check_keys(all_langs) errors
+        +render(page, lang) html
+        +write_dist()
+    }
+    class ContentFile {
+        <<JSON, one per language>>
+        meta: title, description per page
+        ui: nav, buttons, form messages
+        sections: page text
+    }
+    class Template {
+        <<Jinja2 HTML>>
+        base.html
+        page templates x6
+        404.html
+    }
+    class StaticAssets {
+        styles.css
+        favicon.svg
+        .htaccess
+    }
+    class LangSwitcher {
+        <<lang.js>>
+        +detect() kk|ru|en
+        +remember(lang)
+        +redirectFromRoot()
+    }
+    class NavMenu {
+        <<nav.js>>
+        +toggle()
+        +closeOnEscape()
+    }
+    class ContactForm {
+        <<contact.js>>
+        +validate(field) message
+        +buildMailto(data) url
+        +submit(event)
+    }
+    class DistSite {
+        <<output, uploaded to htdocs>>
+        index.html, 404.html
+        kk/*.html ru/*.html en/*.html
+        assets/*
+    }
+    BuildScript ..> ContentFile : reads
+    BuildScript ..> Template : renders
+    BuildScript --> DistSite : writes
+    StaticAssets --> DistSite : copied into
+    DistSite *-- LangSwitcher
+    DistSite *-- NavMenu
+    DistSite *-- ContactForm
+    ContactForm ..> ContentFile : messages embedded at build time

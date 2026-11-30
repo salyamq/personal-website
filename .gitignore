@@ -1,0 +1,6 @@
+dist/
+submission/
+__pycache__/
+.venv/
+*.png.tmp
+.DS_Store
