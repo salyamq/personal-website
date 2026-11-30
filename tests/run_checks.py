@@ -529,6 +529,32 @@ class Runner:
         ctx.close()
         self.record("T23", "Animations only when the visitor allows motion", ["NFR-03"], not problems, problems)
 
+    def t24_focus_order(self):
+        problems = []
+        for width, height, open_menu in [(360, 740, True), (768, 1024, True), (1366, 768, False)]:
+            ctx = self.context(viewport={"width": width, "height": height}); pg = ctx.new_page()
+            for lang in LANGS:
+                self.goto(pg, url(self.base, lang, "projects"))
+                if open_menu and pg.is_visible(".menu-button"):
+                    pg.click(".menu-button")
+                pg.evaluate("document.activeElement.blur()")
+                pg.keyboard.press("Tab")  # skip link
+                seq = []
+                for _ in range(20):
+                    pg.keyboard.press("Tab")
+                    info = pg.evaluate("""() => { const e = document.activeElement;
+                        if (!e.closest('.site-header')) return null;
+                        const r = e.getBoundingClientRect();
+                        return [(e.getAttribute('data-lang') || e.textContent.trim()).slice(0, 12), r.left, r.top] }""")
+                    if info is None: break
+                    seq.append(info)
+                for (n1, x1, y1), (n2, x2, y2) in zip(seq, seq[1:]):
+                    same_row = abs(y2 - y1) < 20
+                    if (same_row and x2 <= x1) or (not same_row and y2 < y1):
+                        problems.append(f"{width}px {lang}: focus moves from {n1!r} ({x1:.0f},{y1:.0f}) back to {n2!r} ({x2:.0f},{y2:.0f})")
+            ctx.close()
+        self.record("T24", "Keyboard focus order in the header follows the visual order (360/768/1366 px)", ["AC-15", "NFR-03"], not problems, problems)
+
     def run(self, only=None):
         for name in sorted(n for n in dir(self) if re.match(r"t\d\d_", n)):
             if only and name[:3].upper() not in only:

@@ -27,6 +27,13 @@
         <span class="brand-mark" aria-hidden="true">ST</span>
         <span class="brand-name">{{ t.name }}</span>
       </a>
+      <nav class="lang-switch" aria-label="{{ t.ui.lang_label }}">
+        <ul>
+          {% for code, native in langs %}
+          <li><a href="{{ root }}{{ code }}/{{ page_file(page) }}" hreflang="{{ code }}" lang="{{ code }}" data-lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}><span aria-hidden="true">{{ code|upper }}</span><span class="visually-hidden">{{ native }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </nav>
       {% block header_nav %}
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"
               data-label-open="{{ t.ui.menu }}" data-label-close="{{ t.ui.menu_close }}">
@@ -41,13 +48,6 @@
         </ul>
       </nav>
       {% endblock %}
-      <nav class="lang-switch" aria-label="{{ t.ui.lang_label }}">
-        <ul>
-          {% for code, native in langs %}
-          <li><a href="{{ root }}{{ code }}/{{ page_file(page) }}" hreflang="{{ code }}" lang="{{ code }}" data-lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}><span aria-hidden="true">{{ code|upper }}</span><span class="visually-hidden">{{ native }}</span></a></li>
-          {% endfor %}
-        </ul>
-      </nav>
     </div>
   </header>
 
