@@ -47,13 +47,13 @@ assets/*                 ─┘                    (plain HTML + CSS + 3 small J
 
 - **Content** (`content/*.json`): every visible string, page titles and meta descriptions, one file per language with identical keys. Content is separate from presentation (NFR-07).
 - **Templates** (`templates/`): `base.html` holds the shared head, header, navigation, language selector and footer; one template per page extends it. Semantic HTML: `header`, `nav`, `main`, `section`, `article`, `footer`, one `h1` per page.
-- **Build** (`build.py`): loads the three content files, fails if any key is missing in any language or if a forbidden pattern appears (phone number, "GPA", placeholder text), renders 6 pages × 3 languages + root + 404, copies assets. One command: `uv run --with-requirements requirements-dev.txt python build.py`.
+- **Build** (`build.py`): loads the three content files, fails if any key is missing in any language, if any value is not non-empty text, or if a forbidden pattern appears (phone number, "GPA", placeholder text); renders 6 pages × 3 languages + root + 404 and copies assets into a temporary folder, and replaces `dist/` only when everything succeeded. One command: `uv run --with-requirements requirements-dev.txt python build.py`.
 - **Styles** (`assets/styles.css`): one hand-written stylesheet, CSS custom properties for colours and spacing, mobile-first with two breakpoints, no framework.
 - **Scripts** (progressive enhancement; the site is readable without JavaScript):
-  - `lang.js`: on the root page picks the language (saved choice → `navigator.languages` → English) and redirects; on every page stores the visitor's choice when a language link is clicked.
+  - `lang.js`: on the root page picks the language (saved choice → `navigator.languages` → English) and redirects; on every page stores the visitor's choice when a language link is clicked (opening a page by a direct link does not change the saved choice).
   - `nav.js`: opens/closes the mobile menu, keeps `aria-expanded` in sync, closes on Escape.
-  - `contact.js`: validates the form with messages taken from the page's language, builds a `mailto:` URL with encoded subject and body.
-- **Navigation:** fixed set of six pages in the header; current page marked with `aria-current="page"`; footer repeats language links and the privacy link.
+  - `contact.js`: switches off the browser's built-in validation only once it runs (so the form is still checked without JavaScript), validates with messages in the page's language (including the browser's own e-mail check), and builds a `mailto:` URL with encoded subject and body.
+- **Navigation:** fixed set of six pages in the header; current page marked with `aria-current="page"`; the language selector sits in the header next to the navigation (before the menu button in the HTML, so keyboard order follows the visual order); the footer holds the privacy link and the GitHub / Hugging Face profiles. On phones the navigation collapses into a menu button, and the header stops being sticky while the menu is open.
 - **Language switching:** each page is a separate file per language (`/kk/projects.html`, `/ru/projects.html`, …). The selector links to the same file name in another folder, so the visitor stays on the same page. Each page declares `<html lang="kk|ru|en">`, `<meta charset="utf-8">`, translated `<title>`/description and `<link rel="alternate" hreflang>` to its two translations.
 - **Storage:** no database and no cookies. The repository is the single source of truth (and the backup). The only client-side storage is `localStorage["lang"]`, holding one of `kk`, `ru`, `en`.
 - **Hosting:** InfinityFree free plan, free subdomain, free SSL certificate. `.htaccess` forces HTTPS, sets `ErrorDocument 404 /404.html` and security headers.
@@ -65,7 +65,7 @@ Dark, minimal, text-first, inspired by the "restrained" references in the brief 
 - system font stack (no web fonts), monospace only for small labels (dates, tags);
 - a single 720 px reading column; timeline lists for education and activities;
 - no stock images, gradients, glow effects, emoji or marketing phrases;
-- subtle fade-in of sections on scroll, disabled with `prefers-reduced-motion`.
+- a short fade-in of the page sections when the page loads, disabled with `prefers-reduced-motion`.
 
 ## 3.6 Design decisions and trade-offs
 
