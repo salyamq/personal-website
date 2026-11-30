@@ -1,0 +1,5 @@
+# Development-only dependencies (nothing here is deployed). Used with:
+#   uv run --with-requirements requirements-dev.txt python build.py
+jinja2==3.1.6
+markupsafe==3.0.4
+playwright==1.65.2

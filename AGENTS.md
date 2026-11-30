@@ -15,6 +15,7 @@ content/{kk,ru,en}.json   all visible text, identical keys in every language
 templates/                Jinja2 templates: base.html + one per page + 404.html + root.html
 assets/                   styles.css, lang.js, nav.js, contact.js, favicon.svg, .htaccess
 build.py                  renders dist/ from content + templates, copies assets, validates content
+requirements-dev.txt      pinned build/test dependencies (not deployed)
 tests/                    automated checks (see Commands)
 docs/                     requirements, privacy review, design, diagrams (.mmd), wireframes, tests
 evidence/                 AI exchange log, review notes, screenshots
@@ -23,9 +24,10 @@ dist/                     build output, uploaded to InfinityFree htdocs/ (not co
 
 ## Commands
 ```sh
-uv run --with jinja2 python build.py          # build dist/ (fails on missing keys or forbidden content)
-python3 -m http.server -d dist 8000           # preview at http://localhost:8000
-uv run --with playwright python tests/run_checks.py [base_url]   # links, lang, a11y, layout checks
+uv run --with-requirements requirements-dev.txt python build.py      # build dist/ (fails on missing keys, wrong types or forbidden content)
+python3 -m http.server -d dist 8000                                  # preview at http://localhost:8000
+uv run --with-requirements requirements-dev.txt python tests/run_checks.py [base_url] [--browser firefox]   # browser checks
+uv run --with-requirements requirements-dev.txt python -m unittest tests/test_build.py                    # build unit tests
 ```
 
 ## Conventions

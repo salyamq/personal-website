@@ -1,7 +1,7 @@
 """Automated acceptance checks for the personal website (T6).
 
 Usage:
-    uv run --with playwright python tests/run_checks.py [BASE_URL] [--browser chromium|firefox]
+    uv run --with-requirements requirements-dev.txt python tests/run_checks.py [BASE_URL] [--browser chromium|firefox] [--only T01 ...]
 
 BASE_URL defaults to http://localhost:8000 (serve dist/ with `python3 -m http.server -d dist 8000`).
 Each check maps to acceptance criteria in docs/01-requirements.md. Results are printed and saved to
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import ssl
 import sys
@@ -67,7 +68,12 @@ class Runner:
         self.browser_name = browser_name
         self.deployed = not urlparse(self.base).hostname in ("localhost", "127.0.0.1")
         launcher = getattr(pw, browser_name)
-        kwargs = {"executable_path": "/usr/bin/google-chrome", "args": ["--no-sandbox"]} if browser_name == "chromium" else {}
+        # Chromium: use an installed Google Chrome (CHROME_PATH or /usr/bin/google-chrome) when present,
+        # otherwise the browser installed by `playwright install chromium`. Firefox: `playwright install firefox`.
+        kwargs = {}
+        chrome = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
+        if browser_name == "chromium" and Path(chrome).exists():
+            kwargs = {"executable_path": chrome, "args": ["--no-sandbox"]}
         self.browser = launcher.launch(**kwargs)
         self.results = []
 

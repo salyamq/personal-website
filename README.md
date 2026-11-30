@@ -12,22 +12,29 @@ vibe-coding workflow (AI assistant: Lor, model Claude) and hosted on an Infinity
 
 ## Build and preview
 
-Requirements: Python 3.10+ and [uv](https://docs.astral.sh/uv/) (or `pip install jinja2`).
+Requirements: Python 3.10+ and [uv](https://docs.astral.sh/uv/). Pinned development dependencies
+are in `requirements-dev.txt` (or `pip install -r requirements-dev.txt`).
 
 ```sh
-uv run --with jinja2 python build.py      # writes dist/
+uv run --with-requirements requirements-dev.txt python build.py      # writes dist/
 python3 -m http.server -d dist 8000       # open http://localhost:8000
 ```
 
 ## Test
 
+Browsers: Chromium uses Google Chrome from `CHROME_PATH` (default `/usr/bin/google-chrome`) if it
+exists, otherwise run `uv run --with-requirements requirements-dev.txt playwright install chromium`.
+Firefox needs `uv run --with-requirements requirements-dev.txt playwright install firefox` once.
+
 ```sh
 python3 -m http.server -d dist 8000 &
-uv run --with playwright python tests/run_checks.py http://localhost:8000 --browser chromium
-uv run --with playwright python tests/run_checks.py https://24b070520.infinityfreeapp.com --browser firefox
+uv run --with-requirements requirements-dev.txt python tests/run_checks.py http://localhost:8000 --browser chromium
+uv run --with-requirements requirements-dev.txt python tests/run_checks.py https://24b070520.infinityfreeapp.com --browser firefox
+uv run --with-requirements requirements-dev.txt python -m unittest tests/test_build.py   # build script unit tests
 ```
 
-23 checks mapped to the acceptance criteria; results go to `tests/results/`. See
+The browser checks (see the list in `tests/run_checks.py`) are mapped to the acceptance criteria;
+results go to `tests/results/`. See
 [docs/04-testing.md](docs/04-testing.md) for the traceability table and defects.
 
 ## Deploy

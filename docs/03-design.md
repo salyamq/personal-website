@@ -47,7 +47,7 @@ assets/*                 ─┘                    (plain HTML + CSS + 3 small J
 
 - **Content** (`content/*.json`): every visible string, page titles and meta descriptions, one file per language with identical keys. Content is separate from presentation (NFR-07).
 - **Templates** (`templates/`): `base.html` holds the shared head, header, navigation, language selector and footer; one template per page extends it. Semantic HTML: `header`, `nav`, `main`, `section`, `article`, `footer`, one `h1` per page.
-- **Build** (`build.py`): loads the three content files, fails if any key is missing in any language or if a forbidden pattern appears (phone number, "GPA", placeholder text), renders 6 pages × 3 languages + root + 404, copies assets. One command: `uv run --with jinja2 python build.py`.
+- **Build** (`build.py`): loads the three content files, fails if any key is missing in any language or if a forbidden pattern appears (phone number, "GPA", placeholder text), renders 6 pages × 3 languages + root + 404, copies assets. One command: `uv run --with-requirements requirements-dev.txt python build.py`.
 - **Styles** (`assets/styles.css`): one hand-written stylesheet, CSS custom properties for colours and spacing, mobile-first with two breakpoints, no framework.
 - **Scripts** (progressive enhancement; the site is readable without JavaScript):
   - `lang.js`: on the root page picks the language (saved choice → `navigator.languages` → English) and redirects; on every page stores the visitor's choice when a language link is clicked.

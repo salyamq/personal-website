@@ -1,6 +1,6 @@
 """Build the static site into dist/.
 
-Usage:  uv run --with jinja2 python build.py
+Usage:  uv run --with-requirements requirements-dev.txt python build.py
 
 Steps: load content/{kk,ru,en}.json -> check that every language has the same keys and
 no forbidden content -> render templates/ with Jinja2 -> copy assets/ -> write dist/.

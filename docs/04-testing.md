@@ -15,7 +15,7 @@ file. The deployed site is the `deploy` branch (3783ceb), the same build.
 | Performance / SEO | Lighthouse 12.8 (mobile and desktop presets) |
 | Raw results | `tests/results/*.json`, Lighthouse reports in `tests/results/lighthouse/` |
 
-Command: `uv run --with playwright python tests/run_checks.py <base-url> --browser chromium|firefox`.
+Command: `uv run --with-requirements requirements-dev.txt python tests/run_checks.py <base-url> --browser chromium|firefox` (pinned versions in `requirements-dev.txt`).
 
 ## 4.2 Automated checks (round 1: 23 checks, 4 runs)
 
