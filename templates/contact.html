@@ -20,7 +20,7 @@
   <section aria-labelledby="form-title">
     <h2 id="form-title">{{ t.contact.form_title }}</h2>
     <p class="muted">{{ t.contact.form_note }}</p>
-    <form class="contact-form" action="mailto:{{ email }}" method="post" enctype="text/plain" novalidate
+    <form class="contact-form" action="mailto:{{ email }}" method="post" enctype="text/plain"
           data-email="{{ email }}" data-subject="{{ t.contact.subject }}"
           data-err-required="{{ t.contact.err_required }}" data-err-name="{{ t.contact.err_name }}"
           data-err-email="{{ t.contact.err_email }}" data-err-message="{{ t.contact.err_message }}"

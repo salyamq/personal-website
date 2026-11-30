@@ -6,6 +6,10 @@
   var form = document.querySelector(".contact-form");
   if (!form) return;
 
+  // Without JavaScript the browser's built-in validation protects the form (R-03); once this
+  // script runs it takes over with messages in the page language.
+  form.noValidate = true;
+
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var status = form.querySelector(".form-status");
   var fields = {

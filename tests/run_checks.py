@@ -585,6 +585,24 @@ class Runner:
             ctx.close()
         self.record("T25", "Focused element stays visible while the mobile menu is open (320x568, 320x256, 360x740)", ["AC-15", "NFR-03"], not problems, problems)
 
+    def t26_form_without_js(self):
+        ctx = self.context(java_script_enabled=False); pg = ctx.new_page(); problems = []
+        captured = []
+        if self.browser_name == "chromium":
+            cdp = ctx.new_cdp_session(pg); cdp.send("Page.enable")
+            cdp.on("Page.frameRequestedNavigation", lambda e: captured.append(e["url"]))
+        for lang in LANGS:
+            self.goto(pg, url(self.base, lang, "contact"))
+            if pg.get_attribute(".contact-form", "novalidate") is not None:
+                problems.append(f"{lang}: form has novalidate, browser checks are off without JavaScript")
+            pg.click(".contact-form button[type=submit]"); pg.wait_for_timeout(300)
+            pg.fill("#f-name", "Test"); pg.fill("#f-email", "not-an-address"); pg.fill("#f-message", "Hello there, testing")
+            pg.click(".contact-form button[type=submit]"); pg.wait_for_timeout(300)
+        if captured:
+            problems.append(f"empty or invalid form still opened {len(captured)} e-mail draft(s): {captured[0][:50]}")
+        ctx.close()
+        self.record("T26", "Without JavaScript the browser's own validation blocks empty or invalid form data", ["AC-12", "FR-09"], not problems, problems)
+
     def run(self, only=None):
         for name in sorted(n for n in dir(self) if re.match(r"t\d\d_", n)):
             if only and name[:3].upper() not in only:
