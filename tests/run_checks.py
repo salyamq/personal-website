@@ -465,6 +465,9 @@ class Runner:
         if self.deployed and r.status != 404: problems.append(f"status {r.status}, expected 404")
         hrefs = pg.eval_on_selector_all("a", "els => els.map(a => a.getAttribute('href'))")
         if hrefs != ["/kk/index.html", "/ru/index.html", "/en/index.html"]: problems.append(f"links {hrefs}")
+        desc = pg.get_attribute("meta[name=description]", "content") or ""
+        if not all(CONTENT[l]["meta"]["notfound"]["description"] in desc for l in LANGS):
+            problems.append(f"404 meta description not in all three languages: {desc!r}")
         if pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgba(0, 0, 0, 0)":
             problems.append("styles not applied on the 404 page")
         if not self.deployed:

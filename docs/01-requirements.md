@@ -71,6 +71,12 @@ documentation required by TSIS #01.
 | FR-11 | A request for a non-existent URL returns a 404 page that offers links back to the Home page in all three languages. | Should |
 | FR-12 | The main navigation highlights the current page and collapses into a menu button on small screens. | Should |
 
+**Main and utility pages.** "Every page" in FR-02, FR-10, FR-12, AC-05, AC-14 and AC-15 means the
+18 main pages (6 pages × 3 languages). The root language chooser (`/`) and the shared 404 page are
+utility pages: they show all three languages at once, mark each part with its own `lang`, and link to
+the Home page of each language, so they have no navigation bar, language selector, footer or skip
+link (clarified after review R-07, 2026-11-30).
+
 ## 1.8 Non-functional requirements
 
 | ID | Category | Requirement (measurable) |
