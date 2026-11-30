@@ -3,3 +3,5 @@
 jinja2==3.1.6
 markupsafe==3.0.4
 playwright==1.65.2
+markdown==3.11.4
+python-pptx==1.0.2

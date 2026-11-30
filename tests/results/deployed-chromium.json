@@ -1,11 +1,11 @@
 {
   "base": "https://24b070520.infinityfreeapp.com",
   "browser": "chromium",
-  "date": "2026-11-30 13:11 UTC",
+  "date": "2026-11-30 13:43 UTC",
   "results": [
     {
       "id": "T01",
-      "name": "Navigation on every page links all 6 pages, marks current",
+      "name": "Desktop navigation on every page links all 6 pages (1 click), marks current",
       "ac": [
         "AC-02",
         "NFR-02"
@@ -53,7 +53,7 @@
     },
     {
       "id": "T06",
-      "name": "No horizontal scroll at 360/768/1366 px; tap targets >= 44 px on phones",
+      "name": "No horizontal scroll at 320/360/768/1366 px; standalone tap targets >= 44x44 px on phones",
       "ac": [
         "AC-06",
         "NFR-01"
@@ -63,10 +63,11 @@
     },
     {
       "id": "T07",
-      "name": "Mobile menu opens, closes with Escape, navigates",
+      "name": "Mobile menu opens, closes with Escape, navigates (2 actions on phones)",
       "ac": [
         "AC-07",
-        "FR-12"
+        "FR-12",
+        "NFR-02"
       ],
       "status": "PASS",
       "details": []
@@ -104,12 +105,13 @@
     },
     {
       "id": "T11",
-      "name": "t11_links_assets",
-      "ac": [],
-      "status": "FAIL",
-      "details": [
-        "check crashed: TimeoutError: APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://24b070520.infinityfreeapp.com/\n    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n"
-      ]
+      "name": "All 24 internal links/assets and 13 external links load",
+      "ac": [
+        "AC-10",
+        "FR-06"
+      ],
+      "status": "PASS",
+      "details": []
     },
     {
       "id": "T12",
@@ -195,7 +197,7 @@
     },
     {
       "id": "T20",
-      "name": "Each page with CSS/JS under 100 KB (largest 26369 bytes)",
+      "name": "Each page with CSS/JS under 100 KB (largest 26773 bytes)",
       "ac": [
         "AC-19",
         "NFR-06"
@@ -237,6 +239,36 @@
       "name": "Keyboard focus order in the header follows the visual order (360/768/1366 px)",
       "ac": [
         "AC-15",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T25",
+      "name": "Focused element stays visible while the mobile menu is open (320x568, 320x256, 360x740)",
+      "ac": [
+        "AC-15",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T26",
+      "name": "Without JavaScript the browser's own validation blocks empty or invalid form data",
+      "ac": [
+        "AC-12",
+        "FR-09"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T27",
+      "name": "Form field borders reach 3:1 contrast (WCAG 1.4.11)",
+      "ac": [
+        "AC-16",
         "NFR-03"
       ],
       "status": "PASS",
