@@ -119,6 +119,43 @@ Deployed round 2 (owner re-uploaded the `deploy` build 466f1e8, 2026-11-30):
 | Chrome 158 | 23 pass, 1 fail: T11 crashed on a 30 s timeout of one request to the free host; rerun of T11 alone passed (`deployed-chromium-only-T11.json`). Transient hosting slowness, not a site defect |
 | Firefox 159 | 24 pass, 0 fail |
 
+### Test round 3 (after the review fixes, local build, 2026-11-30)
+
+27 browser checks (T01–T27; T25–T27 added for R-01, R-03, R-06) and 7 build unit tests.
+
+| Run | Result |
+|-----|--------|
+| `tests/test_build.py` | 7/7 pass |
+| Chrome 158 | 26 pass, 0 fail, 1 skip (T19 needs the deployed site) |
+| Firefox 159 | 26 pass, 0 fail, 1 skip (T19) |
+| Lighthouse mobile, /en/index.html and /ru/contact.html | 100 / 100 / 100 / 100 |
+
+## 4.4a Agentic code review and decisions (T7)
+
+Reviewer: a separate Lor agent session that had not seen the development conversation, model
+`openai/gpt-6.2-sol`, 2026-11-30, revision `dff6f08`. Brief: `evidence/agent-review-brief.md`;
+full report: `evidence/agent-review.md`. The reviewer was read-only (repository unchanged afterwards,
+checked with `git status`). Every finding was reproduced by the developer before the decision.
+Recommendations were prepared by the AI assistant; **the owner (Salim) made the decisions** and
+accepted all recommendations on 2026-11-30.
+
+| ID | Finding (short) | Own verification | Decision | Reason | Commit | New / changed test |
+|----|-----------------|------------------|----------|--------|--------|--------------------|
+| R-01 | Open mobile menu + sticky header hides the focused element on short screens | 320×568: focus on "Model ↗" at y 302–346 under the header ending at y 370 | **Accepted** | Real WCAG 2.4.7 problem | 76b483a | T25 (fails before, passes after) |
+| R-02 | `test,broken@host.dev` passes the custom e-mail check | Form showed the success note; `validity.typeMismatch` was true | **Accepted** | FR-09 / AC-12 promise invalid e-mails are rejected | b5bc266 | T13 now tries 3 malformed addresses |
+| R-03 | Without JS an empty form still opens a mail draft | Captured `mailto:…?body=name%3D…` navigation with JS disabled | **Accepted** | Native validation is the right no-JS fallback | aed066d | T26 |
+| R-04 | Language links 44×40 px; "All projects" 26 px high; inline 404 links small | Measured 44×40 and 104×26 at 360 px | **Corrected** (different fix) | Enlarged the language links and the standalone link to 44×44; links inside running text (404 sentences) are exempt, following the WCAG 2.5.5 inline exception, written into NFR-01 instead of padding text links | 6dc9dca | T06: 320 px added, height 44 (was 40), only standalone links |
+| R-05 | Deep link overwrites the saved language | Chose RU, opened `/en/contact.html`, root opened EN | **Accepted** | FR-03 says "last choice", a visited URL is not a choice | dd03479 | T03 extended (fails before, passes after) |
+| R-06 | Field borders 1.40:1 contrast | Computed 1.40:1 vs page, 1.30:1 vs field fill | **Accepted** | WCAG 1.4.11 needs 3:1 to identify controls | d0b97ff | T27 |
+| R-07 | Root and 404 lack skip link / footer although criteria say "every page" | Template review | **Accepted** | Documented both as utility pages in the requirements; added the missing 404 meta description | b126aa8 | T18 checks the 404 description |
+| R-08 | Phones need 2 actions to change page, NFR-02 said 1 click | Code and test review | **Accepted** | Requirement wording fixed; T07 traced to NFR-02 | 4fb1011 | T01 runs explicitly at desktop size |
+| R-09 | If only `nav.js` fails to load, the phone menu button is inert | Blocked `nav.js`: button visible, menu does not open | **Rejected** | The `js` class is set early in `lang.js` to prevent the menu flashing open. Moving it into deferred `nav.js` (the suggested fix) was measured: Cumulative Layout Shift at 360 px on a slow network rose from **0 / 0 / 0** to **0.189 / 0.127 / 0.127** (kk/ru/en Projects), above the 0.1 "good" limit, on every page load for every phone visitor, to protect against a rare partial failure of one of two same-origin files. Without JavaScript the site stays usable (T22) | — | — |
+| R-10 | Content `null` renders as "None"; a template error leaves `dist/` half-deleted | Reproduced both with unit tests before the change | **Corrected** (different fix) | Instead of a separate list of required keys, every content value must be non-empty text, and the build renders into a temporary folder and replaces `dist/` only on success; missing keys are still caught by Jinja2 `StrictUndefined`. Output stayed byte-identical | 0db183f | `tests/test_build.py` (7 unit tests) |
+| R-11 | Unpinned dependencies, hard-coded Chrome path, README says 23 checks | Review of README / script | **Accepted** | Reproducible builds and tests | b687004 | Fallback to Playwright browser verified |
+| R-12 | Design document describes footer language links and on-scroll animation that do not exist | Compared with templates/CSS | **Accepted** | Documentation must match the code | 40e0395 | — |
+
+Summary: 9 accepted, 2 corrected (R-04, R-10), 1 rejected (R-09).
+
 ## 4.5 Test-harness problems found and fixed (site unchanged)
 
 | ID | Symptom | Cause | Fix in `tests/run_checks.py` |
