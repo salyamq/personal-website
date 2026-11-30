@@ -83,7 +83,7 @@ main:focus { outline: none; }
 .brand {
   display: inline-flex; align-items: center; gap: 0.6rem;
   color: var(--text); text-decoration: none; font-weight: 600; margin-right: auto;
-  min-height: 44px;
+  min-height: 44px; min-width: 44px;
 }
 .brand-mark {
   display: inline-grid; place-items: center; width: 2rem; height: 2rem;
@@ -93,7 +93,7 @@ main:focus { outline: none; }
 
 .site-nav ul, .lang-switch ul, .footer-links { list-style: none; display: flex; flex-wrap: wrap; }
 
-.site-nav { order: 4; width: 100%; }
+.site-nav { width: 100%; }
 .site-nav ul { gap: 0.25rem; }
 .site-nav a, .lang-switch a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem;
@@ -102,7 +102,6 @@ main:focus { outline: none; }
 .site-nav a:hover, .lang-switch a:hover { color: var(--text); background: var(--surface); }
 .site-nav a[aria-current="page"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
 
-.lang-switch { order: 2; }
 .lang-switch ul { border: 1px solid var(--line); border-radius: 9px; padding: 2px; gap: 2px; }
 .lang-switch a { min-height: 40px; min-width: 44px; justify-content: center; font: 500 var(--step--1)/1 var(--mono); padding: 0 0.5rem; }
 .lang-switch a[aria-current="true"] { background: var(--surface-2); color: var(--accent); }
@@ -117,11 +116,14 @@ main:focus { outline: none; }
 .menu-button { display: none; }
 
 .js .menu-button {
-  order: 3; display: inline-grid; place-items: center;
+  display: inline-grid; place-items: center;
   min-width: 44px; min-height: 44px; padding: 0;
   background: transparent; color: var(--text); font: inherit;
   border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
 }
+.menu-button .icon-close,
+.menu-button[aria-expanded="true"] .icon-open { display: none; }
+.menu-button[aria-expanded="true"] .icon-close { display: block; }
 .js .site-nav { display: none; }
 .js .site-nav.is-open { display: block; }
 .js .site-nav.is-open ul { flex-direction: column; padding: 0.25rem 0 0.5rem; }
@@ -281,8 +283,7 @@ main:focus { outline: none; }
 @media (min-width: 60rem) {
   .header-inner { flex-wrap: nowrap; }
   .js .menu-button { display: none; }
-  .site-nav, .js .site-nav { display: block; order: 2; width: auto; }
-  .lang-switch { order: 3; }
+  .site-nav, .js .site-nav { display: block; width: auto; }
   .contact-grid { grid-template-columns: 1fr 1.6fr; }
   .content { max-width: calc(var(--column) + 8rem); }
 }
