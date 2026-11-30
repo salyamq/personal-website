@@ -610,6 +610,24 @@ class Runner:
         ctx.close()
         self.record("T26", "Without JavaScript the browser's own validation blocks empty or invalid form data", ["AC-12", "FR-09"], not problems, problems)
 
+    def t27_field_contrast(self):
+        ctx = self.context(); pg = ctx.new_page(); problems = []
+        self.goto(pg, url(self.base, "en", "contact"))
+        ratios = pg.evaluate("""() => {
+            const rgb = c => c.match(/\\d+(\\.\\d+)?/g).slice(0, 3).map(Number);
+            const lum = c => { const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+                               return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+            const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+            const page = getComputedStyle(document.body).backgroundColor;
+            return [...document.querySelectorAll('.field input, .field textarea')].map(f => {
+                const s = getComputedStyle(f);
+                return [f.id, ratio(s.borderTopColor, page), ratio(s.borderTopColor, s.backgroundColor)]; }); }""")
+        for fid, vs_page, vs_fill in ratios:
+            if vs_page < 3 or vs_fill < 3:
+                problems.append(f"#{fid}: border contrast {vs_page:.2f}:1 vs page, {vs_fill:.2f}:1 vs field (need 3:1)")
+        ctx.close()
+        self.record("T27", "Form field borders reach 3:1 contrast (WCAG 1.4.11)", ["AC-16", "NFR-03"], not problems, problems)
+
     def run(self, only=None):
         for name in sorted(n for n in dir(self) if re.match(r"t\d\d_", n)):
             if only and name[:3].upper() not in only:

@@ -5,6 +5,7 @@
   --surface: #16181b;
   --surface-2: #1d2024;
   --line: #2a2e33;
+  --field-line: #6b7079;  /* form field borders: 3.9:1 on --bg, 3.6:1 on --surface (WCAG 1.4.11) */
   --text: #e9e7e3;
   --muted: #a3a7ae;        /* 7.6:1 on --bg */
   --accent: #e3b260;       /* links, focus, marks; 9.6:1 on --bg */
@@ -232,7 +233,7 @@ main:focus { outline: none; }
 .field input, .field textarea {
   width: 100%; min-height: 44px; padding: 0.65rem 0.8rem;
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--line); border-radius: 8px; font: inherit;
+  border: 1px solid var(--field-line); border-radius: 8px; font: inherit;
 }
 .field textarea { resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); outline-offset: 1px; }
