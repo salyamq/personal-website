@@ -19,7 +19,8 @@
   function problem(name, value) {
     if (value === "") return message("required");
     if (name === "name" && (value.length < 2 || value.length > 80)) return message("name");
-    if (name === "email" && !EMAIL_PATTERN.test(value)) return message("email");
+    // The browser's own e-mail check catches cases the pattern allows, e.g. a comma (R-02).
+    if (name === "email" && (!EMAIL_PATTERN.test(value) || fields.email.validity.typeMismatch)) return message("email");
     if (name === "message" && (value.length < 10 || value.length > 1500)) return message("message");
     return "";
   }

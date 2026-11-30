@@ -353,6 +353,10 @@ class Runner:
             pg.click(".contact-form button[type=submit]")
             errors = pg.eval_on_selector_all(".field-error", "els => els.map(e => e.textContent)")
             if errors != [c["err_name"], c["err_email"], c["err_message"]]: problems.append(f"{lang}: invalid-input errors {errors}")
+            for bad in ["test,broken@host.dev", "a b@host.dev", "user@host"]:  # R-02
+                pg.fill("#f-email", bad)
+                pg.click(".contact-form button[type=submit]")
+                if pg.text_content("#f-email-error") != c["err_email"]: problems.append(f"{lang}: accepted invalid e-mail {bad!r}")
             pg.fill("#f-name", "<img src=x onerror=alert(1)>")
             pg.click(".contact-form button[type=submit]")
             if pg.locator(".contact-form img").count(): problems.append(f"{lang}: input rendered as HTML")
