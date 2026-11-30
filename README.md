@@ -3,7 +3,7 @@
 A static personal website in Kazakh, Russian and English, built through a documented
 vibe-coding workflow (AI assistant: Lor, model Claude) and hosted on an InfinityFree free subdomain.
 
-- Live site: _added after deployment_
+- Live site: https://24b070520.infinityfreeapp.com
 - Requirements: [docs/01-requirements.md](docs/01-requirements.md)
 - Content, privacy and ethics: [docs/02-content-privacy.md](docs/02-content-privacy.md)
 - Design, UML and decisions: [docs/03-design.md](docs/03-design.md)
