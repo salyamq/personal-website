@@ -240,8 +240,10 @@ class Runner:
         pg = ctx.new_page(); problems = []
         self.goto(pg, url(self.base, "ru", "index"))
         if pg.is_visible("#site-nav"): problems.append("menu visible before opening")
+        if not pg.is_visible(".menu-button .icon-open") or pg.is_visible(".menu-button .icon-close"): problems.append("closed menu should show the open icon only")
         pg.click(".menu-button")
         if pg.get_attribute(".menu-button", "aria-expanded") != "true": problems.append("aria-expanded not true after open")
+        if pg.is_visible(".menu-button .icon-open") or not pg.is_visible(".menu-button .icon-close"): problems.append("open menu should show the close icon only")
         if not pg.is_visible("#site-nav"): problems.append("menu not visible after open")
         pg.keyboard.press("Escape")
         if pg.get_attribute(".menu-button", "aria-expanded") != "false": problems.append("Escape does not close")

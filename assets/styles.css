@@ -121,6 +121,9 @@ main:focus { outline: none; }
   background: transparent; color: var(--text); font: inherit;
   border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
 }
+.menu-button .icon-close,
+.menu-button[aria-expanded="true"] .icon-open { display: none; }
+.menu-button[aria-expanded="true"] .icon-close { display: block; }
 .js .site-nav { display: none; }
 .js .site-nav.is-open { display: block; }
 .js .site-nav.is-open ul { flex-direction: column; padding: 0.25rem 0 0.5rem; }
