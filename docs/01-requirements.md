@@ -157,8 +157,8 @@ changes it caused are recorded below (filled in as the work progresses).
 
 | Checkpoint | Date | Reviewed | Changes made after it |
 |------------|------|----------|-----------------------|
-| CP-01 Requirements | 2026-11-30 | Scope, public/private content, stories, criteria, backlog | _to be filled_ |
-| CP-02 Design | | Sitemap, wireframes, UML, architecture, multilingual plan | |
+| CP-01 Requirements | 2026-11-30 | Scope, public/private content, stories, criteria, backlog | Owner confirmed the name spelling (Салим Тохтобаев in KK and RU) and the ICAIC wording; added NeurIPS 2026 Steerability Challenge (no result yet) and Kaggle contest work to FR-07 content |
+| CP-02 Design | 2026-11-30 | Sitemap, wireframes, UML, architecture, multilingual plan | First screenshots showed the mobile header wrapping into three rows; the menu button became icon-only and the brand name is hidden below 480 px so brand, language switch and menu fit on one row (NFR-01) |
 | CP-03 Prototype | | First deployed version, repo structure, risks | |
 | CP-04 Quality | | Traceability, tests, defects, agentic review | |
 | CP-05 Launch | | Public URL, evidence, reflection, demo | |

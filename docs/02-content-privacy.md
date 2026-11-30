@@ -16,7 +16,7 @@ Status per language: ✔ written and reviewed by owner, ✎ drafted by AI, waiti
 | Education | KBTU, SITE, Information Systems, 3rd year; school "a school in Almaty" | Owner answers | ✎ | ✎ | ✎ |
 | Education | 10 completed subjects + one-line descriptions (no grades) | Owner's transcript screenshot (used only to select subjects; not published, not stored in the repo) | ✎ | ✎ | ✎ |
 | Projects | Kazakh tokenizer, smqBERT, Kazakh datasets, KMG Digital hackathon project, MiniLMS, char-level LM, Clewen | Public README files / model cards on GitHub and Hugging Face | ✎ | ✎ | ✎ |
-| Activities | KMG Digital hackathon 3rd place, school olympiads (informatics, robotics), KBTU AI team for ICAIC 2026 (Singapore), gym, chess | Owner answers | ✎ | ✎ | ✎ |
+| Activities | KMG Digital hackathon 3rd place, school olympiads (informatics, robotics), KBTU AI team for ICAIC 2026 (Singapore, selection only), NeurIPS 2026 Steerability Challenge with team sLab (no result yet), help preparing ML contests on Kaggle, gym, chess | Owner answers (2026-11-30, exchanges E1–E2) | ✎ | ✎ | ✎ |
 | Plans | Master's at KAIST, PhD (KAIST or MIT/Harvard/SNU/NUS), professor + research scientist + own startup | Owner answers | ✎ | ✎ | ✎ |
 | Contact | E-mail, GitHub, Hugging Face links; form labels, placeholders, validation messages, success note | Owner answers / AI draft | ✎ | ✎ | ✎ |
 | Contact | Privacy statement | AI draft from NFR-04 | ✎ | ✎ | ✎ |
