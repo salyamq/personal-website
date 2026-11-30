@@ -1,0 +1,17 @@
+{
+  "base": "https://24b070520.infinityfreeapp.com",
+  "browser": "chromium",
+  "date": "2026-11-30 13:15 UTC",
+  "results": [
+    {
+      "id": "T11",
+      "name": "All 24 internal links/assets and 13 external links load",
+      "ac": [
+        "AC-10",
+        "FR-06"
+      ],
+      "status": "PASS",
+      "details": []
+    }
+  ]
+}

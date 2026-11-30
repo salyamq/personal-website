@@ -1,7 +1,7 @@
 {
   "base": "https://24b070520.infinityfreeapp.com",
   "browser": "chromium",
-  "date": "2026-11-30 12:49 UTC",
+  "date": "2026-11-30 13:11 UTC",
   "results": [
     {
       "id": "T01",
@@ -58,27 +58,8 @@
         "AC-06",
         "NFR-01"
       ],
-      "status": "FAIL",
-      "details": [
-        "360px kk/index: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/education: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/projects: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/activities: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/plans: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/contact: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/index: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/education: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/projects: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/activities: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/plans: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/contact: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px en/index: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/education: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/projects: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/activities: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/plans: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/contact: small tap target 'ST\\n        Salim Tok' 32x44"
-      ]
+      "status": "PASS",
+      "details": []
     },
     {
       "id": "T07",
@@ -123,13 +104,12 @@
     },
     {
       "id": "T11",
-      "name": "All 18 internal and 13 external links and all assets load",
-      "ac": [
-        "AC-10",
-        "FR-06"
-      ],
-      "status": "PASS",
-      "details": []
+      "name": "t11_links_assets",
+      "ac": [],
+      "status": "FAIL",
+      "details": [
+        "check crashed: TimeoutError: APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://24b070520.infinityfreeapp.com/\n    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n"
+      ]
     },
     {
       "id": "T12",
@@ -185,12 +165,13 @@
     },
     {
       "id": "T17",
-      "name": "t17_axe",
-      "ac": [],
-      "status": "FAIL",
-      "details": [
-        "check crashed: Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-tRHNnewBx29LKtFyO2a22zfUwutO0ZkHbhgp2e57deM='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
-      ]
+      "name": "axe-core WCAG 2.1 AA: 0 serious/critical (minor findings listed: 0)",
+      "ac": [
+        "AC-16",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
     },
     {
       "id": "T18",
@@ -214,7 +195,7 @@
     },
     {
       "id": "T20",
-      "name": "Each page with CSS/JS under 100 KB (largest 25925 bytes)",
+      "name": "Each page with CSS/JS under 100 KB (largest 26369 bytes)",
       "ac": [
         "AC-19",
         "NFR-06"
@@ -246,6 +227,16 @@
       "id": "T23",
       "name": "Animations only when the visitor allows motion",
       "ac": [
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T24",
+      "name": "Keyboard focus order in the header follows the visual order (360/768/1366 px)",
+      "ac": [
+        "AC-15",
         "NFR-03"
       ],
       "status": "PASS",

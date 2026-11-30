@@ -112,7 +112,12 @@ Result column summarises all runs; "deployed" means verified on the public HTTPS
 | Firefox 159 | 23 pass, 0 fail, 1 skip (T19) |
 
 Round 1 result files are kept in the git history (commit 1d04579); `tests/results/local-*.json` now hold round 2.
-The deployed site will be re-tested after the owner uploads the new `deploy` build.
+Deployed round 2 (owner re-uploaded the `deploy` build 466f1e8, 2026-11-30):
+
+| Browser | Result |
+|---------|--------|
+| Chrome 158 | 23 pass, 1 fail: T11 crashed on a 30 s timeout of one request to the free host; rerun of T11 alone passed (`deployed-chromium-only-T11.json`). Transient hosting slowness, not a site defect |
+| Firefox 159 | 24 pass, 0 fail |
 
 ## 4.5 Test-harness problems found and fixed (site unchanged)
 
