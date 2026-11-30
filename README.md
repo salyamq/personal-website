@@ -7,6 +7,7 @@ vibe-coding workflow (AI assistant: Lor, model Claude) and hosted on an Infinity
 - Requirements: [docs/01-requirements.md](docs/01-requirements.md)
 - Content, privacy and ethics: [docs/02-content-privacy.md](docs/02-content-privacy.md)
 - Design, UML and decisions: [docs/03-design.md](docs/03-design.md)
+- Testing and traceability: [docs/04-testing.md](docs/04-testing.md)
 - Instructions for AI agents: [AGENTS.md](AGENTS.md)
 
 ## Build and preview
@@ -17,6 +18,17 @@ Requirements: Python 3.10+ and [uv](https://docs.astral.sh/uv/) (or `pip install
 uv run --with jinja2 python build.py      # writes dist/
 python3 -m http.server -d dist 8000       # open http://localhost:8000
 ```
+
+## Test
+
+```sh
+python3 -m http.server -d dist 8000 &
+uv run --with playwright python tests/run_checks.py http://localhost:8000 --browser chromium
+uv run --with playwright python tests/run_checks.py https://24b070520.infinityfreeapp.com --browser firefox
+```
+
+23 checks mapped to the acceptance criteria; results go to `tests/results/`. See
+[docs/04-testing.md](docs/04-testing.md) for the traceability table and defects.
 
 ## Deploy
 

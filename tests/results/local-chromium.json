@@ -1,0 +1,260 @@
+{
+  "base": "http://localhost:8000",
+  "browser": "chromium",
+  "date": "2026-11-30 12:42 UTC",
+  "results": [
+    {
+      "id": "T01",
+      "name": "Navigation on every page links all 6 pages, marks current",
+      "ac": [
+        "AC-02",
+        "NFR-02"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T02",
+      "name": "Language switch keeps the same page (6 pages x 3 x 3)",
+      "ac": [
+        "AC-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T03",
+      "name": "Root opens saved choice, else browser language, else English; works without JS",
+      "ac": [
+        "AC-04"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T04",
+      "name": "lang, UTF-8, translated title/description, one h1, hreflang alternates",
+      "ac": [
+        "AC-05",
+        "NFR-08"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T05",
+      "name": "No text from another language on any page",
+      "ac": [
+        "AC-05",
+        "NFR-08"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T06",
+      "name": "No horizontal scroll at 360/768/1366 px; tap targets >= 44 px on phones",
+      "ac": [
+        "AC-06",
+        "NFR-01"
+      ],
+      "status": "FAIL",
+      "details": [
+        "360px kk/index: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px kk/education: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px kk/projects: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px kk/activities: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px kk/plans: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px kk/contact: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/index: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/education: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/projects: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/activities: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/plans: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px ru/contact: small tap target 'ST\\n        Салим Тох' 32x44",
+        "360px en/index: small tap target 'ST\\n        Salim Tok' 32x44",
+        "360px en/education: small tap target 'ST\\n        Salim Tok' 32x44",
+        "360px en/projects: small tap target 'ST\\n        Salim Tok' 32x44",
+        "360px en/activities: small tap target 'ST\\n        Salim Tok' 32x44",
+        "360px en/plans: small tap target 'ST\\n        Salim Tok' 32x44",
+        "360px en/contact: small tap target 'ST\\n        Salim Tok' 32x44"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "Mobile menu opens, closes with Escape, navigates",
+      "ac": [
+        "AC-07",
+        "FR-12"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T08",
+      "name": "Name, programme and introduction visible without scrolling",
+      "ac": [
+        "AC-01",
+        "FR-01"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T09",
+      "name": "Education page shows KBTU, SITE, programme, year, school, subjects",
+      "ac": [
+        "AC-08",
+        "FR-04",
+        "FR-05"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T10",
+      "name": "No grades, GPA, phone, IDs, photos, placeholders or cookies",
+      "ac": [
+        "AC-09",
+        "NFR-04"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T11",
+      "name": "All 18 internal and 13 external links and all assets load",
+      "ac": [
+        "AC-10",
+        "FR-06"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T12",
+      "name": "Activities page lists hackathon, competitions, olympiads, team, hobbies",
+      "ac": [
+        "AC-11",
+        "FR-07"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T13",
+      "name": "Form rejects empty/invalid input with messages in the page language",
+      "ac": [
+        "AC-12",
+        "FR-09",
+        "NFR-05"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T14",
+      "name": "Valid form opens a pre-filled e-mail to the owner; nothing is posted",
+      "ac": [
+        "AC-13",
+        "FR-09",
+        "NFR-04"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T15",
+      "name": "Privacy statement linked from every footer, in the page language",
+      "ac": [
+        "AC-14",
+        "FR-10"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T16",
+      "name": "Skip link first, all controls reachable by Tab with visible focus",
+      "ac": [
+        "AC-15",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T17",
+      "name": "axe-core WCAG 2.1 AA: 0 serious/critical (minor findings listed: 0)",
+      "ac": [
+        "AC-16",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T18",
+      "name": "Unknown URL gives 404 page with links home in KK/RU/EN",
+      "ac": [
+        "AC-17",
+        "FR-11"
+      ],
+      "status": "PASS",
+      "details": [
+        "local server has no 404 routing; checked 404.html content only"
+      ]
+    },
+    {
+      "id": "T19",
+      "name": "HTTPS redirect and certificate",
+      "ac": [
+        "AC-18",
+        "NFR-05"
+      ],
+      "status": "SKIP",
+      "details": [
+        "local run"
+      ]
+    },
+    {
+      "id": "T20",
+      "name": "Each page with CSS/JS under 100 KB (largest 26276 bytes)",
+      "ac": [
+        "AC-19",
+        "NFR-06"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T21",
+      "name": "No third-party requests and no JavaScript errors",
+      "ac": [
+        "NFR-04",
+        "NFR-05"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T22",
+      "name": "Site readable and navigable with JavaScript disabled",
+      "ac": [
+        "FR-03",
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T23",
+      "name": "Animations only when the visitor allows motion",
+      "ac": [
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    }
+  ]
+}
