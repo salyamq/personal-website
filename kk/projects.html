@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жобалар — Салим Тохтобаев</title>
+  <meta name="description" content="Салим Тохтобаевтың жобалары: қазақ тіліне арналған BERT моделі, токенизатор, деректер жинақтары, оқуды басқару жүйесі және басқалар.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="alternate" hreflang="kk" href="../kk/projects.html">
+  <link rel="alternate" hreflang="ru" href="../ru/projects.html">
+  <link rel="alternate" hreflang="en" href="../en/projects.html">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/lang.js"></script>
+  <script src="../assets/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../kk/index.html">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span class="brand-name">Салим Тохтобаев</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"
+              data-label-open="Мәзір" data-label-close="Мәзірді жабу">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="menu-button-text">Мәзір</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Негізгі навигация">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="education.html">Білім</a></li>
+          <li><a href="projects.html" aria-current="page">Жобалар</a></li>
+          <li><a href="activities.html">Белсенділік</a></li>
+          <li><a href="plans.html">Жоспарлар</a></li>
+          <li><a href="contact.html">Байланыс</a></li>
+        </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="Тіл">
+        <ul>
+          <li><a href="../kk/projects.html" hreflang="kk" lang="kk" data-lang="kk" aria-current="true"><span aria-hidden="true">KK</span><span class="visually-hidden">Қазақша</span></a></li>
+          <li><a href="../ru/projects.html" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="visually-hidden">Русский</span></a></li>
+          <li><a href="../en/projects.html" hreflang="en" lang="en" data-lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="content" tabindex="-1">
+<h1>Жобалар</h1>
+<p class="lead">Өзім жасаған жұмыстар. Сілтемелер ашық репозиторийлер мен модель беттеріне апарады.</p>
+
+<ol class="projects">
+  <li>
+    <article class="project" id="project-1" aria-labelledby="project-1-title">
+      <h2 id="project-1-title">smqBERT — қазақ тіліне арналған BERT моделі</h2>
+      <p>Қазақ тіліне арналған, 100,7 миллион параметрлі, тек энкодерден тұратын маскалы тіл моделі. Өзім тазалаған қазақ корпусында 8192 токендік тізбек ұзындығымен және аралас жергілікті-ғаламдық зейін механизмімен алдын ала оқытылған. Жасырылған сөздерді болжайтын шағын веб-демосы бар.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> PyTorch, Transformers, Gradio</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://huggingface.co/salyamq/smqBERT-kk-small" rel="noopener">Модель <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/spaces/salyamq/smqbertDemo" rel="noopener">Демо <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-2" aria-labelledby="project-2-title">
+      <h2 id="project-2-title">SMQ қазақ токенизаторы</h2>
+      <p>Сөздігі 32 000 токен болатын қазақ тіліне арналған SentencePiece BPE токенизаторы. Тексеруге қалдырылған қазақ мәтінінде бір токенге орта есеппен 5,37 таңба келеді.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> SentencePiece, Python</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://github.com/salyamq/smq_kk_tokenizer" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/salyamq/smq-tokenizer-kz" rel="noopener">Hugging Face <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-3" aria-labelledby="project-3-title">
+      <h2 id="project-3-title">Қазақ мәтін деректер жинақтары</h2>
+      <p>Интернеттен жиналған қазақ мәтіндерін тазалау пайплайны және соның көмегімен жасалған деректер жинақтары: KazSpam v1 (спамның төрт санатындағы 10 000 құжат), тазаланған қазақ корпусы, CulturaY-дің қазақ бөлігі және жаңалықтар жинағы.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> Python, Hugging Face Datasets</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://github.com/salyamq/kaz-datasets" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/datasets/salyamq/kazspam-v1" rel="noopener">KazSpam v1 <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/datasets/salyamq/culturay-kk-v1" rel="noopener">CulturaY-kk <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-4" aria-labelledby="project-4-title">
+      <h2 id="project-4-title">Тарау → курс (KMG Digital хакатоны)</h2>
+      <p>Техникалық кітаптың бір тарауын тапсырмалары, карточкалары және қысқа бейнелері бар, тексерілген бастауыш курсқа айналдыратын командалық жоба. Үшінші орын алды.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> Python, LLM пайплайндары</p>
+      <p class="meta">Репозиторий жабық</p>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-5" aria-labelledby="project-5-title">
+      <h2 id="project-5-title">Clewen</h2>
+      <p>Qwen моделінің мәтін генерациясы мен суретті түсінуін Cloudflare Clef құрылымдық шешімдерімен бір ортақ модельде біріктіреді; режимдер анық ауыстырылады.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> PyTorch, Transformers</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://github.com/salyamq/clewen" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/salyamq/clewen" rel="noopener">Hugging Face <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-6" aria-labelledby="project-6-title">
+      <h2 id="project-6-title">MiniLMS</h2>
+      <p>Оқуды басқаруға арналған веб-қосымша: сабақтар, тесттер, тапсырмалар, таймер арқылы өзін-өзі белгілейтін қатысу есебі және журналдар. Интерфейсі ағылшын, қазақ және орыс тілдерінде.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> Django, PostgreSQL</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://github.com/salyamq/bis-minilms" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+  <li>
+    <article class="project" id="project-7" aria-labelledby="project-7-title">
+      <h2 id="project-7-title">Таңба деңгейіндегі тіл моделі</h2>
+      <p>Келесі таңбаны болжап, мәтін жасайтын шағын каузалды тіл моделі; нөлден жазылған.</p>
+      <p class="meta"><span class="meta-label">Құралдар:</span> PyTorch</p>
+      <ul class="project-links" aria-label="Сілтемелер">
+        <li><a href="https://github.com/salyamq/char_causal_language_modeling" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </article>
+  </li>
+</ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Салим Тохтобаев. ҚБТУ-дағы Software Engineering курсының жобасы ретінде жасалған.</p>
+      <ul class="footer-links">
+        <li><a href="../kk/contact.html#privacy">Құпиялылық</a></li>
+        <li><a href="https://github.com/salyamq" rel="noopener">GitHub<span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+        <li><a href="https://huggingface.co/salyamq" rel="noopener">Hugging Face<span class="visually-hidden"> (сыртқы сайтта ашылады)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

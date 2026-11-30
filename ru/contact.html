@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Салим Тохтобаев</title>
+  <meta name="description" content="Как связаться с Салимом Тохтобаевым и политика конфиденциальности сайта.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="alternate" hreflang="kk" href="../kk/contact.html">
+  <link rel="alternate" hreflang="ru" href="../ru/contact.html">
+  <link rel="alternate" hreflang="en" href="../en/contact.html">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/lang.js"></script>
+  <script src="../assets/nav.js" defer></script>
+<script src="../assets/contact.js" defer></script></head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../ru/index.html">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span class="brand-name">Салим Тохтобаев</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"
+              data-label-open="Меню" data-label-close="Закрыть меню">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="menu-button-text">Меню</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="education.html">Образование</a></li>
+          <li><a href="projects.html">Проекты</a></li>
+          <li><a href="activities.html">Активности</a></li>
+          <li><a href="plans.html">Планы</a></li>
+          <li><a href="contact.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="Язык">
+        <ul>
+          <li><a href="../kk/contact.html" hreflang="kk" lang="kk" data-lang="kk"><span aria-hidden="true">KK</span><span class="visually-hidden">Қазақша</span></a></li>
+          <li><a href="../ru/contact.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true"><span aria-hidden="true">RU</span><span class="visually-hidden">Русский</span></a></li>
+          <li><a href="../en/contact.html" hreflang="en" lang="en" data-lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="content" tabindex="-1">
+<h1>Контакты</h1>
+<p class="lead">Лучше всего писать мне на почту.</p>
+
+<div class="contact-grid">
+  <section aria-labelledby="channels-title">
+    <h2 id="channels-title" class="visually-hidden">Почта, Профили</h2>
+    <dl class="channels">
+      <dt>Почта</dt>
+      <dd><a href="mailto:salim09291610@gmail.com">salim09291610@gmail.com</a></dd>
+      <dt>Профили</dt>
+      <dd><a href="https://github.com/salyamq" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (откроется на внешнем сайте)</span></a></dd>
+      <dd><a href="https://huggingface.co/salyamq" rel="noopener">Hugging Face <span aria-hidden="true">↗</span><span class="visually-hidden"> (откроется на внешнем сайте)</span></a></dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="form-title">
+    <h2 id="form-title">Написать сообщение</h2>
+    <p class="muted">Форма открывает ваше почтовое приложение с готовым письмом. Сам сайт ничего не хранит и не отправляет.</p>
+    <form class="contact-form" action="mailto:salim09291610@gmail.com" method="post" enctype="text/plain" novalidate
+          data-email="salim09291610@gmail.com" data-subject="Сообщение с вашего сайта"
+          data-err-required="Заполните это поле." data-err-name="Введите от 2 до 80 символов."
+          data-err-email="Введите правильный адрес почты, например name@mail.com." data-err-message="Напишите от 10 до 1500 символов."
+          data-sent="Сейчас должно открыться почтовое приложение. Если не открылось, напишите на адрес выше.">
+      <div class="field">
+        <label for="f-name">Ваше имя</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-error">
+        <p class="field-error" id="f-name-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Ваша почта</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="f-email-error">
+        <p class="field-error" id="f-email-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-message">Сообщение</label>
+        <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="1500" aria-describedby="f-message-error"></textarea>
+        <p class="field-error" id="f-message-error" aria-live="polite"></p>
+      </div>
+      <button class="button button-primary" type="submit">Открыть в почте</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<section id="privacy" class="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Политика конфиденциальности</h2>
+  <ul>
+    <li>Сайт не использует cookies, аналитику, рекламу, сторонние скрипты и шрифты.</li>
+    <li>Сохраняется только выбранный вами язык — в вашем же браузере (localStorage). Его можно удалить в настройках браузера.</li>
+    <li>Форма связи не отправляет данные на сайт: она только открывает ваше почтовое приложение.</li>
+    <li>Хостинг (InfinityFree) может хранить стандартные журналы сервера, например IP-адреса.</li>
+    <li>Я публикую только то, чем решил поделиться: без телефона, адреса, оценок и документов.</li>
+  </ul>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Салим Тохтобаев. Сделано как проект по курсу Software Engineering в КБТУ.</p>
+      <ul class="footer-links">
+        <li><a href="../ru/contact.html#privacy">Конфиденциальность</a></li>
+        <li><a href="https://github.com/salyamq" rel="noopener">GitHub<span class="visually-hidden"> (откроется на внешнем сайте)</span></a></li>
+        <li><a href="https://huggingface.co/salyamq" rel="noopener">Hugging Face<span class="visually-hidden"> (откроется на внешнем сайте)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
