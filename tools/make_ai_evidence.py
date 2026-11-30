@@ -112,7 +112,7 @@ def collect(rows, start, end):
 
 
 def block(kind, t, body):
-    label = {"prompt": "Owner prompt (exact)", "reply": "Assistant response", "subagent": "Reviewer agent report (delivered to the assistant)"}[kind]
+    label = {"prompt": "My prompt (exact)", "reply": "Assistant response", "subagent": "Reviewer agent report (delivered to the assistant)"}[kind]
     return f'<div class="msg {kind}"><div class="who">{label} · {t[:19].replace("T", " ")} UTC</div><pre>{html.escape(body)}</pre></div>'
 
 
@@ -130,7 +130,7 @@ def main():
                      f'<p class="meta">Tool: Lor (Mirendil) agent · model: {html.escape(model_of(rows))} · '
                      f'{tools} tool actions (shell, file edits, browser) between prompt and final reply; '
                      f'resulting commits are listed in the repository history.</p>{body}'
-                     f'<div class="eval"><b>Owner\'s evaluation.</b> {html.escape(evaluation)}</div></section>')
+                     f'<div class="eval"><b>My evaluation.</b> {html.escape(evaluation)}</div></section>')
     # The reviewer's own session: the brief it received and its final report.
     r_items, r_tools = collect(review, "0", "9")
     r_prompts = [it for it in r_items if it[0] == "prompt"]
@@ -157,7 +157,7 @@ section {{ break-before: page; }} section:first-of-type {{ break-before: auto; }
 Repository: https://github.com/salyamq/personal-website</p>
 <p><b>Vibe-coding platform / tools:</b> Lor (Mirendil) AI agent, model {html.escape(model_of(rows))}; independent reviewer:
 separate Lor session, model {html.escape(model_of(review))}. All exchanges on 2026-11-30 (times in UTC; Almaty = UTC+5).</p>
-<p>Seven exchanges (E1–E7) cover planning, implementation, deployment, testing, debugging, review and refactoring. The first conversation about reading the assignment brief (E0) is not reproduced; it is summarised in the AI-use record. Each exchange shows the owner's exact prompt(s), every text reply of the assistant in full, and the owner's evaluation.
+<p>Seven exchanges (E1–E7) cover planning, implementation, deployment, testing, debugging, review and refactoring. The first conversation about reading the assignment brief (E0) is not reproduced; it is summarised in the AI-use record. Each exchange shows my exact prompt(s), every text reply of the assistant in full, and my evaluation.
 Tool output, system instructions and memory notes are omitted; attached images are listed but not reproduced
 (the transcript screenshots contain grades). The AI-use record table is at the end.</p>
 <ol>{''.join(toc)}</ol>
