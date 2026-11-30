@@ -1,7 +1,7 @@
 {
   "base": "http://localhost:8000",
   "browser": "chromium",
-  "date": "2026-11-30 12:42 UTC",
+  "date": "2026-11-30 13:01 UTC",
   "results": [
     {
       "id": "T01",
@@ -58,27 +58,8 @@
         "AC-06",
         "NFR-01"
       ],
-      "status": "FAIL",
-      "details": [
-        "360px kk/index: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/education: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/projects: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/activities: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/plans: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px kk/contact: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/index: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/education: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/projects: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/activities: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/plans: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px ru/contact: small tap target 'ST\\n        Салим Тох' 32x44",
-        "360px en/index: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/education: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/projects: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/activities: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/plans: small tap target 'ST\\n        Salim Tok' 32x44",
-        "360px en/contact: small tap target 'ST\\n        Salim Tok' 32x44"
-      ]
+      "status": "PASS",
+      "details": []
     },
     {
       "id": "T07",
@@ -123,7 +104,7 @@
     },
     {
       "id": "T11",
-      "name": "All 18 internal and 13 external links and all assets load",
+      "name": "All 23 internal links/assets and 13 external links load",
       "ac": [
         "AC-10",
         "FR-06"
@@ -219,7 +200,7 @@
     },
     {
       "id": "T20",
-      "name": "Each page with CSS/JS under 100 KB (largest 26276 bytes)",
+      "name": "Each page with CSS/JS under 100 KB (largest 26720 bytes)",
       "ac": [
         "AC-19",
         "NFR-06"
@@ -251,6 +232,16 @@
       "id": "T23",
       "name": "Animations only when the visitor allows motion",
       "ac": [
+        "NFR-03"
+      ],
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "id": "T24",
+      "name": "Keyboard focus order in the header follows the visual order (360/768/1366 px)",
+      "ac": [
+        "AC-15",
         "NFR-03"
       ],
       "status": "PASS",

@@ -17,7 +17,7 @@ file. The deployed site is the `deploy` branch (3783ceb), the same build.
 
 Command: `uv run --with playwright python tests/run_checks.py <base-url> --browser chromium|firefox`.
 
-## 4.2 Automated checks (23 checks, 4 runs)
+## 4.2 Automated checks (round 1: 23 checks, 4 runs)
 
 | ID | What it checks | Local Chrome | Local Firefox | Deployed Chrome | Deployed Firefox |
 |----|----------------|:--:|:--:|:--:|:--:|
@@ -76,9 +76,9 @@ Result column summarises all runs; "deployed" means verified on the public HTTPS
 | AC-02 | FR-01, NFR-02 | T01 | Pass |
 | AC-03 | FR-02 | T02 | Pass |
 | AC-04 | FR-03 | T03 | Pass |
-| AC-05 | FR-02, NFR-08 | T04, T05, M01 | Pass (Lighthouse flags hreflang format, see D-02) |
-| AC-06 | NFR-01 | T06 | **Fail**: no overflow at any width, but one tap target is 32 px wide (D-01) |
-| AC-07 | FR-12 | T07, M03 | Pass functionally; visual defect D-04 |
+| AC-05 | FR-02, NFR-08 | T04, T05, M01 | Pass; hreflang format (D-02) fixed in 11e00bc, Lighthouse SEO 100 |
+| AC-06 | NFR-01 | T06 | Round 1 fail (D-01, tap target 32 px); round 2 pass after fix 6eb2a30 |
+| AC-07 | FR-12 | T07, M03 | Pass; visual defect D-04 fixed in fefe7d6, T07 now checks the icon |
 | AC-08 | FR-04 | T09 | Pass |
 | AC-09 | FR-05, NFR-04 | T10, build check in `build.py` | Pass |
 | AC-10 | FR-06 | T11 | Pass |
@@ -86,7 +86,7 @@ Result column summarises all runs; "deployed" means verified on the public HTTPS
 | AC-12 | FR-09 | T13 | Pass |
 | AC-13 | FR-09, NFR-04 | T14 | Pass |
 | AC-14 | FR-10 | T15 | Pass |
-| AC-15 | NFR-03 | T16, M02 | **Partly**: skip link and visible focus pass; focus order on phones fails (D-03) |
+| AC-15 | NFR-03 | T16, T24, M02 | Round 1 partly failed (D-03); round 2 pass after fix fe53165 |
 | AC-16 | NFR-03 | T17, Lighthouse accessibility 100 | Pass |
 | AC-17 | FR-11 | T18 | Pass (status 404 verified on the deployed site) |
 | AC-18 | NFR-05 | T19 | Pass (deployed) |
@@ -95,14 +95,24 @@ Result column summarises all runs; "deployed" means verified on the public HTTPS
 | — | FR-03, NFR-03 (progressive enhancement) | T22 | Pass |
 | — | NFR-03 (reduced motion) | T23 | Pass |
 
-## 4.4 Defects found (not fixed yet)
+## 4.4 Defects
 
-| ID | Found by | Severity | Description | Affects |
-|----|----------|----------|-------------|---------|
-| D-01 | T06 (all 4 runs) | Low | On screens narrower than 480 px the brand link in the header shows only the "ST" mark and is 32 × 44 px, below the 44 × 44 px tap-target minimum of NFR-01. | AC-06, NFR-01 |
-| D-02 | Lighthouse SEO (all runs) | Low | `<link rel="alternate" hreflang>` uses relative URLs (`../kk/index.html`, x-default `../`). Lighthouse and search engines require fully-qualified URLs, so the language alternates are ignored. | AC-05, NFR-08 |
-| D-03 | Manual keyboard test M02 | Medium | On phones the menu button is shown to the right of the language selector (CSS `order`), but in the HTML it comes first, so Tab focuses the menu button before the language links: focus order does not follow the visual order (WCAG 2.4.3). | AC-15, NFR-03 |
-| D-04 | Manual review M03 | Low | When the mobile menu is open, the button still shows the "≡" icon; only the hidden text label changes, so sighted users get no visual cue that the same button closes the menu. | AC-07, FR-12 |
+| ID | Found by | Severity | Description | Root cause | Status / fix commit | How the fix was verified |
+|----|----------|----------|-------------|-----------|---------------------|--------------------------|
+| D-01 | T06 (all 4 runs) | Low | On screens narrower than 480 px the brand link in the header shows only the "ST" mark and is 32 × 44 px, below the 44 × 44 px tap-target minimum of NFR-01. | `.brand` had `min-height: 44px` but no minimum width; below 480 px the name is visually hidden and only the 32 px mark is left. | Fixed in `6eb2a30` (`min-width: 44px`) | T06 passes in Chrome and Firefox (local) |
+| D-02 | Lighthouse SEO (all runs) | Low | `<link rel="alternate" hreflang>` used relative URLs (`../kk/index.html`, x-default `../`). Lighthouse and search engines require fully-qualified URLs, so the language alternates were ignored. | The templates reused the relative `root` prefix that is correct for in-page links but not for metadata links. | Fixed in `11e00bc` (`SITE_URL` in `build.py`, absolute alternates in `base.html` and `root.html`); T04 now fails on relative hreflang | T04 passes; Lighthouse SEO 90 → 100 on /en/index.html and /kk/projects.html, `hreflang` audit score 1 (`tests/results/lighthouse/local-en-index-after-D02.json`) |
+| D-03 | Manual keyboard test M02 | Medium | On phones the menu button was shown to the right of the language selector (CSS `order`), but in the HTML it came first, so Tab focused the menu button before the language links: focus order did not follow the visual order (WCAG 2.4.3). | Visual order was produced with CSS `order` on the header children instead of the HTML order. | Fixed in `fe53165`: language selector placed before the menu button in `base.html`, all `order` rules removed. Side effect: on desktop the language selector now stands left of the navigation | New check T24 (focus order in the header at 360/768/1366 px) fails on the old build (`'Контакты' (16,308) back to 'kk' (145,13)`) and passes on the fixed one; T01, T06, T07, T16 still pass |
+| D-04 | Manual review M03 | Low | When the mobile menu was open, the button still showed the "≡" icon; only the hidden text label changed. | The button had a single static SVG. | Fixed in `fefe7d6`: second "×" icon, CSS shows one icon depending on `aria-expanded` | T07 extended to check the visible icon in both states; fails on the old build, passes on the fixed one (Chrome, Firefox) |
+
+### Test round 2 (after fixes, local build, 2026-11-30)
+
+| Browser | Result |
+|---------|--------|
+| Chrome 158 | 23 pass, 0 fail, 1 skip (T19 needs the deployed site) — 24 checks including the new T24 |
+| Firefox 159 | 23 pass, 0 fail, 1 skip (T19) |
+
+Round 1 result files are kept in the git history (commit 1d04579); `tests/results/local-*.json` now hold round 2.
+The deployed site will be re-tested after the owner uploads the new `deploy` build.
 
 ## 4.5 Test-harness problems found and fixed (site unchanged)
 
