@@ -2,9 +2,11 @@
 
 Usage:  uv run --with-requirements requirements-dev.txt python build.py
 
-Steps: load content/{kk,ru,en}.json -> check that every language has the same keys and
-no forbidden content -> render templates/ with Jinja2 -> copy assets/ -> write dist/.
-The build stops with a list of problems instead of producing a broken site.
+Steps: load content/{kk,ru,en}.json -> check that every language has the same keys, every
+value is a non-empty string (inside objects and lists) and nothing forbidden is published ->
+render templates/ with Jinja2 into a temporary folder -> copy assets/ -> replace dist/ only
+when everything succeeded. The build stops with a list of problems instead of producing a
+broken or half-written site.
 """
 from __future__ import annotations
 
@@ -12,6 +14,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -59,14 +62,15 @@ def shape(value, path: str = "") -> set[str]:
     return paths
 
 
-def strings(value, path: str = ""):
+def leaves(value, path: str = ""):
+    """Yield (path, value) for every leaf, i.e. every value that is not an object or list."""
     if isinstance(value, dict):
         for key, child in value.items():
-            yield from strings(child, f"{path}.{key}" if path else key)
+            yield from leaves(child, f"{path}.{key}" if path else key)
     elif isinstance(value, list):
         for i, child in enumerate(value):
-            yield from strings(child, f"{path}[{i}]")
-    elif isinstance(value, str):
+            yield from leaves(child, f"{path}[{i}]")
+    else:
         yield path, value
 
 
@@ -79,7 +83,10 @@ def check(content: dict[str, dict]) -> list[str]:
             problems.append(f"{lang}: missing {missing}")
         for extra in sorted(current - reference):
             problems.append(f"{lang}: extra {extra}")
-        for path, text in strings(content[lang]):
+        for path, text in leaves(content[lang]):
+            if not isinstance(text, str):
+                problems.append(f"{lang}: {path} must be text, found {type(text).__name__} {text!r}")
+                continue
             if not text.strip():
                 problems.append(f"{lang}: empty text at {path}")
             for label, pattern in FORBIDDEN.items():
@@ -95,7 +102,12 @@ def page_file(page: str) -> str:
     return f"{page}.html"
 
 
-def render_site(content: dict[str, dict]) -> int:
+def render_site(content: dict[str, dict], dist: Path = DIST) -> int:
+    """Render the whole site into a temporary folder next to `dist`, then swap it in.
+
+    If any template fails (for example a key the template needs is missing in every
+    language), the previous `dist` stays untouched and the temporary folder is removed.
+    """
     env = Environment(
         loader=FileSystemLoader(TEMPLATES),
         autoescape=select_autoescape(["html"]),
@@ -112,29 +124,32 @@ def render_site(content: dict[str, dict]) -> int:
         "profiles": PROFILES,
         "all": content,
     }
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    count = 0
-    for lang in LANGS:
-        (DIST / lang).mkdir(parents=True)
-        for page in PAGES:
-            html = env.get_template(f"{page}.html").render(
-                **common, lang=lang, t=content[lang], page=page, root="../"
-            )
-            (DIST / lang / page_file(page)).write_text(html, encoding="utf-8")
+    stage = Path(tempfile.mkdtemp(prefix=f"{dist.name}.tmp-", dir=dist.parent))
+    try:
+        count = 0
+        for lang in LANGS:
+            (stage / lang).mkdir()
+            for page in PAGES:
+                html = env.get_template(f"{page}.html").render(
+                    **common, lang=lang, t=content[lang], page=page, root="../"
+                )
+                (stage / lang / page_file(page)).write_text(html, encoding="utf-8")
+                count += 1
+        # Root language chooser and the shared 404 page live at the site root.
+        for name, template, root in [("index.html", "root.html", ""), ("404.html", "404.html", "/")]:
+            html = env.get_template(template).render(**common, lang=DEFAULT_LANG, t=content[DEFAULT_LANG], root=root)
+            (stage / name).write_text(html, encoding="utf-8")
             count += 1
-    # Root language chooser and the shared 404 page live at the site root.
-    (DIST / "index.html").write_text(
-        env.get_template("root.html").render(**common, lang=DEFAULT_LANG, t=content[DEFAULT_LANG], root=""),
-        encoding="utf-8",
-    )
-    (DIST / "404.html").write_text(
-        env.get_template("404.html").render(**common, lang=DEFAULT_LANG, t=content[DEFAULT_LANG], root="/"),
-        encoding="utf-8",
-    )
-    shutil.copytree(ASSETS, DIST / "assets", ignore=shutil.ignore_patterns(".htaccess"))
-    shutil.copy(ASSETS / ".htaccess", DIST / ".htaccess")
-    return count + 2
+        shutil.copytree(ASSETS, stage / "assets", ignore=shutil.ignore_patterns(".htaccess"))
+        shutil.copy(ASSETS / ".htaccess", stage / ".htaccess")
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    stage.chmod(0o755)  # mkdtemp creates 0700; the site folder must be readable
+    if dist.exists():
+        shutil.rmtree(dist)
+    stage.rename(dist)
+    return count
 
 
 def main() -> int:
